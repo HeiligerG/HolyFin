@@ -1,0 +1,161 @@
+/* =====================================================================
+   PLUGINS: Jellyfin Enhanced, Seerr, Media Bar Enhanced, HoverTrailer
+   Class names come from the plugin docs; marked ones were not
+   confirmed in the docs and only take effect if the class exists.
+   ===================================================================== */
+
+/* --- Jellyfin Enhanced: panel --- */
+#jellyfin-enhanced-panel {
+    background: var(--hf-overlay) !important;
+    color: var(--hf-text) !important;
+    border: 1px solid var(--hf-line) !important;
+    border-radius: var(--hf-radius) !important;
+    box-shadow: var(--hf-shadow) !important;
+    -webkit-backdrop-filter: var(--hf-panel-blur) !important;
+    backdrop-filter: var(--hf-panel-blur) !important;
+    font-family: var(--hf-font-ui) !important;
+}
+
+#jellyfin-enhanced-panel > .panel-header,
+#jellyfin-enhanced-panel .panel-footer,
+#jellyfin-enhanced-panel .je-panel-nav {
+    background: transparent !important;
+    border-color: var(--hf-line) !important;
+}
+
+#jellyfin-enhanced-panel .tab-button {
+    color: var(--hf-text-2) !important;
+    border-radius: var(--hf-radius-sm) !important;
+}
+
+#jellyfin-enhanced-panel .tab-button.active {
+    color: var(--hf-accent-ink) !important;
+    background: var(--hf-accent) !important;
+}
+
+#jellyfin-enhanced-panel .je-panel-search {
+    background: var(--hf-field) !important;
+    border: 1px solid var(--hf-line) !important;
+    border-radius: var(--hf-radius-sm) !important;
+    color: var(--hf-text) !important;
+}
+
+.jellyfin-enhanced-toast {
+    background: var(--hf-raised) !important;
+    color: var(--hf-text) !important;
+    border: 1px solid var(--hf-line) !important;
+    border-radius: var(--hf-radius-sm) !important;
+}
+
+/* --- Jellyfin Enhanced: tags on posters --- */
+.quality-overlay-container .quality-overlay-label,
+.genre-overlay-container .genre-text,
+.logo-overlay-container .je-logo-chip {
+    background: var(--hf-tag-bg) !important;
+    color: var(--hf-tag-fg) !important;
+    border: 1px solid var(--hf-tag-line) !important;
+    border-radius: var(--hf-radius-tag) !important;
+    font-family: var(--hf-font-mono) !important;
+    letter-spacing: 0.04em;
+    box-shadow: none !important;
+}
+
+.quality-overlay-container .quality-overlay-label[data-quality="4K"],
+.quality-overlay-container .quality-overlay-label[data-quality="HDR"],
+.quality-overlay-container .quality-overlay-label[data-quality="Dolby Vision"] {
+    background: var(--hf-accent) !important;
+    color: var(--hf-accent-ink) !important;
+    border-color: transparent !important;
+}
+
+/* --- Jellyfin Enhanced: pause screen --- */
+#pause-screen-overlay {
+    --pause-screen-blur: var(--hf-pause-blur);
+    font-family: var(--hf-font-ui);
+}
+
+#pause-screen-overlay #pause-screen-plot {
+    color: var(--hf-text-2);
+}
+
+/* --- Seerr (via Jellyfin Enhanced) --- */
+.jellyseerr-issue-textarea,
+.jellyseerr-radio-option {
+    background: var(--hf-field) !important;
+    border: 1px solid var(--hf-line) !important;
+    border-radius: var(--hf-radius-sm) !important;
+    color: var(--hf-text) !important;
+}
+
+/* not confirmed in the docs */
+.jellyseerr-section .sectionTitle {
+    font-family: var(--hf-font-display);
+}
+
+.jellyseerr-button-request {
+    background: transparent !important;
+    color: var(--hf-text) !important;
+    border: 1px solid var(--hf-accent) !important;
+    border-radius: var(--hf-radius-btn) !important;
+}
+
+.jellyseerr-button-available {
+    background: var(--hf-accent) !important;
+    color: var(--hf-accent-ink) !important;
+    border-radius: var(--hf-radius-btn) !important;
+}
+
+.jellyseerr-button-pending,
+.jellyseerr-button-processing,
+.jellyseerr-button-partially-available {
+    background: var(--hf-raised) !important;
+    color: var(--hf-text-2) !important;
+    border-radius: var(--hf-radius-btn) !important;
+}
+
+.jellyseerr-button-error,
+.jellyseerr-button-offline {
+    background: transparent !important;
+    color: var(--hf-text) !important;
+    border: 1px solid var(--hf-signal) !important;
+    border-radius: var(--hf-radius-btn) !important;
+}
+
+/* --- Media Bar Enhanced --- */
+#slides-container .backdrop-overlay,
+#slides-container .gradient-overlay {
+    background: var(--hf-hero-veil) !important;
+}
+
+#slides-container .play-button {
+    background: var(--hf-play-bg) !important;
+    color: var(--hf-accent-ink) !important;
+    border-radius: var(--hf-radius-btn) !important;
+    border: none !important;
+    font-family: var(--hf-font-ui) !important;
+    font-weight: 600 !important;
+}
+
+#slides-container .trailer-button,
+#slides-container .pause-button,
+#slides-container .detail-button,
+#slides-container .favorite-button {
+    background: var(--hf-detail-btn-bg) !important;
+    color: var(--hf-text) !important;
+    border: 1px solid var(--hf-line) !important;
+}
+
+#slides-container .dots-container .dot {
+    background: rgb(255 255 255 / 0.3) !important;
+    border-radius: var(--hf-radius-pill) !important;
+}
+
+#slides-container .dots-container .dot.active {
+    background: var(--hf-accent) !important;
+}
+
+#slides-container .info-container,
+#slides-container .plot-container {
+    font-family: var(--hf-font-ui) !important;
+    color: var(--hf-text) !important;
+}

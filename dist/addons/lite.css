@@ -1,0 +1,43 @@
+/*! HolyFin v3.0.0 add-on: lite | MIT */
+/* HolyFin add-on: Lite
+   For weak devices: no blur, no grain, no shadows, no animations.
+   Load after a HolyFin variant. */
+
+html[data-theme],
+html {
+    --hf-appbar-blur: none !important;
+    --hf-panel-blur: none !important;
+    --hf-grain-opacity: 0 !important;
+    --hf-shadow: none !important;
+    --hf-play-shadow: none !important;
+}
+
+.MuiAppBar-root,
+.MuiDrawer-paper,
+.MuiMenu-paper,
+.MuiPopover-paper,
+.MuiDialog-paper,
+.actionSheet,
+.dialog,
+.detailRibbon,
+.nowPlayingBar,
+.skip-button {
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+}
+
+*,
+*::before,
+*::after {
+    animation: none !important;
+    transition: none !important;
+}
+
+.card:hover .cardImageContainer {
+    filter: none !important;
+}
+
+/* Without animations the Vesper app bar would stay transparent */
+.MuiAppBar-root:not(.MuiAppBar-colorTransparent) {
+    background-color: var(--hf-ink) !important;
+}

@@ -1,0 +1,45 @@
+/* =====================================================================
+   LOGIN
+   ===================================================================== */
+#loginPage {
+    background-color: var(--hf-ink);
+}
+
+/* Wordmark above the form */
+#loginPage > .padded-left::before {
+    content: "";
+    display: block;
+    width: min(320px, 70vw);
+    aspect-ratio: var(--hf-wordmark-ratio);
+    margin: 0 auto 2.2em;
+    background: var(--hf-logo-wordmark) center / contain no-repeat;
+}
+
+#loginPage .sectionTitle,
+#loginPage .visualLoginForm > h1 {
+    font-family: var(--hf-font-display);
+    font-style: var(--hf-login-title-style);
+    font-weight: var(--hf-title-weight);
+    font-size: var(--hf-login-title-size);
+    color: var(--hf-text);
+}
+
+#loginPage .manualLoginForm,
+#loginPage .readOnlyContent {
+    max-width: 24em !important;
+}
+
+#loginPage .loginDisclaimer {
+    color: var(--hf-text-3);
+}
+
+#loginPage .button-submit {
+    border-radius: var(--hf-radius-btn);
+    font-weight: 600;
+}
+
+#loginPage .raised.cancel {
+    background: transparent;
+    border: 1px solid var(--hf-line);
+    color: var(--hf-text-2);
+}

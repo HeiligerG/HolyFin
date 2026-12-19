@@ -1,0 +1,141 @@
+/* =====================================================================
+   CARDS, LISTS, INDICATORS, PROGRESS
+   ===================================================================== */
+
+/* Jellyfin gives cards "contain: paint", which clips rings and shadows */
+.card:not(.show-animation) {
+    contain: layout style;
+}
+
+.cardBox:not(.visualCardBox) .cardPadder,
+.visualCardBox,
+.paperList {
+    background-color: var(--hf-surface);
+}
+
+.visualCardBox,
+.paperList {
+    border: 1px solid var(--hf-line);
+    border-radius: var(--hf-radius-card);
+}
+
+.cardScalable,
+.cardImageContainer,
+.cardContent {
+    border-radius: var(--hf-radius-card);
+}
+
+.cardScalable {
+    transition: box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.cardImageContainer {
+    transition: filter 0.2s ease;
+}
+
+/* Hover: ring instead of zoom */
+@media (hover: hover) and (pointer: fine) {
+    .card:hover .cardScalable {
+        box-shadow: var(--hf-card-hover-shadow);
+    }
+
+    .card:hover .cardImageContainer {
+        filter: var(--hf-card-hover-filter);
+    }
+}
+
+/* TV / keyboard focus */
+.card.show-focus:focus .cardScalable,
+.card.show-focus:focus .cardBox.visualCardBox,
+.card:focus-visible .cardScalable {
+    box-shadow: 0 0 0 3px var(--hf-accent) !important;
+}
+
+.cardOverlayContainer {
+    background: linear-gradient(180deg, transparent 40%, rgb(0 0 0 / 0.7) 100%);
+    border-radius: var(--hf-radius-card);
+}
+
+.cardOverlayButton {
+    color: var(--hf-text);
+}
+
+.cardText {
+    color: var(--hf-text);
+}
+
+.cardText-secondary {
+    color: var(--hf-text-2);
+}
+
+/* Counters on posters */
+.playedIndicator,
+.countIndicator,
+.fullSyncIndicator,
+.mediaSourceIndicator {
+    background: var(--hf-badge-bg) !important;
+    color: var(--hf-badge-fg) !important;
+    box-shadow: 0 2px 8px rgb(0 0 0 / 0.45);
+}
+
+/* Progress bars (legacy cards, MUI cards, OSD icon) */
+.itemProgressBar {
+    background: rgb(255 255 255 / 0.18);
+    height: var(--hf-progress-height);
+    border-radius: var(--hf-radius-pill);
+    overflow: hidden;
+}
+
+.itemProgressBarForeground {
+    background: var(--hf-progress) !important;
+}
+
+/* Jellyfin hard-codes #00a4dc on the MUI progress bar */
+.MuiLinearProgress-root {
+    background-color: rgb(255 255 255 / 0.18) !important;
+}
+
+.MuiLinearProgress-root .MuiLinearProgress-bar {
+    background: var(--hf-progress) !important;
+}
+
+.iconOsdProgressInner {
+    background: var(--hf-accent);
+}
+
+/* Cards without an image */
+.defaultCardBackground1 { background-color: var(--hf-card-bg-1); }
+.defaultCardBackground2 { background-color: var(--hf-card-bg-2); }
+.defaultCardBackground3 { background-color: var(--hf-card-bg-3); }
+.defaultCardBackground4 { background-color: var(--hf-card-bg-4); }
+.defaultCardBackground5 { background-color: var(--hf-card-bg-5); }
+
+.cardImageIcon {
+    color: var(--hf-text-3);
+}
+
+/* Lists */
+.listItem {
+    border-radius: var(--hf-radius-sm);
+}
+
+.listItemImage,
+.listItem-largeImage .listItemImage {
+    border-radius: var(--hf-radius-sm);
+}
+
+.listItemIcon:not(.listItemIcon-transparent) {
+    background-color: var(--hf-accent);
+    color: var(--hf-accent-ink);
+}
+
+@media (hover: hover) {
+    .listItemImageButton:hover {
+        color: var(--hf-accent-hover);
+    }
+}
+
+/* Library page: first row was clipped by the sticky toolbar on hover */
+:root:has(.MuiAppBar-root) .libraryPage .itemsContainer.vertical-wrap {
+    padding-top: 0.35em;
+}

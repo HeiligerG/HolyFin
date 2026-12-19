@@ -1,0 +1,46 @@
+/* =====================================================================
+   TV LAYOUT, PHONES, REDUCED MOTION
+   ===================================================================== */
+
+/* TV layout (legacy app on TVs): no blur, no grain, strong focus */
+html.layout-tv {
+    --hf-appbar-blur: none;
+    --hf-panel-blur: none;
+    --hf-grain-opacity: 0;
+}
+
+html.layout-tv .card.show-focus:focus .cardScalable,
+html.layout-tv .card.show-focus:focus .cardBox.visualCardBox {
+    box-shadow: 0 0 0 4px var(--hf-accent) !important;
+    transform: none !important;
+}
+
+html.layout-tv .emby-button.show-focus:focus,
+html.layout-tv .listItem.show-focus:focus {
+    background: var(--hf-accent) !important;
+    color: var(--hf-accent-ink) !important;
+    transform: none !important;
+}
+
+/* Phones */
+@media (max-width: 600px) {
+    :root {
+        --hf-detail-title-size: var(--hf-detail-title-size-mobile);
+    }
+
+    .sectionTitle {
+        font-size: var(--hf-title-size-mobile);
+    }
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}

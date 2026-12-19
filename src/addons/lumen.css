@@ -1,0 +1,15 @@
+/* HolyFin add-on: Lumen (ambient light)
+   Backdrops turn into soft coloured light behind the whole interface.
+   Needs "Backdrops" enabled in Settings -> Display.
+   Uses one static blur on one image layer (no backdrop-filter).
+   Load after a HolyFin variant. */
+
+html:not(.layout-tv) .backdropContainer .backdropImage {
+    filter: blur(64px) saturate(1.35);
+    transform: scale(1.25);
+    opacity: 0.5;
+}
+
+html:not(.layout-tv) .backdropContainer::after {
+    background: radial-gradient(120% 80% at 50% 0%, transparent 0%, rgb(0 0 0 / 0.45) 70%, rgb(0 0 0 / 0.8) 100%);
+}

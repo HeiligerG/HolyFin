@@ -1,0 +1,108 @@
+/* =====================================================================
+   VIDEO PLAYER (OSD), SEEK BAR, SKIP BUTTON, NOW-PLAYING BAR
+   ===================================================================== */
+.videoOsdBottom {
+    background: linear-gradient(0deg, rgb(0 0 0 / 0.88) 0%, rgb(0 0 0 / 0.5) 55%, transparent 100%) !important;
+}
+
+.osdTimeText,
+.osdPositionText,
+.osdDurationText,
+.endsAtText,
+.osdMediaStatus {
+    font-family: var(--hf-font-mono) !important;
+    font-variant-numeric: tabular-nums;
+    color: var(--hf-text-2);
+}
+
+.osdTitle,
+.videoOsdBottom .osdTitle {
+    font-family: var(--hf-font-display);
+    color: var(--hf-text);
+}
+
+/* Seek bar */
+.mdl-slider-background-flex {
+    background: rgb(255 255 255 / 0.2);
+    border-radius: var(--hf-radius-pill);
+    height: var(--hf-slider-height);
+}
+
+.mdl-slider-background-lower {
+    background: var(--hf-progress) !important;
+}
+
+.mdl-slider-background-upper {
+    background: rgb(255 255 255 / 0.32);
+}
+
+.mdl-slider::-webkit-slider-thumb {
+    background: var(--hf-slider-thumb);
+    box-shadow: 0 0 0 4px var(--hf-accent-soft);
+}
+
+.mdl-slider::-moz-range-thumb {
+    background: var(--hf-slider-thumb);
+    box-shadow: 0 0 0 4px var(--hf-accent-soft);
+}
+
+.sliderBubble {
+    background: var(--hf-overlay);
+    color: var(--hf-text);
+    border: 1px solid var(--hf-line);
+    border-radius: var(--hf-radius-sm);
+    font-family: var(--hf-font-mono);
+}
+
+.sliderMarker.watched {
+    background-color: var(--hf-accent);
+}
+
+.sliderMarker.unwatched {
+    background-color: rgb(255 255 255 / 0.4);
+}
+
+/* Chapter markers are hidden on desktop (shown on phones) */
+@media (min-width: 769px) {
+    .sliderMarkerContainer {
+        display: var(--hf-chapter-markers);
+    }
+}
+
+/* Skip intro / credits (media segments) */
+.skip-button {
+    background: var(--hf-skip-bg) !important;
+    color: var(--hf-skip-fg) !important;
+    border: 1px solid var(--hf-skip-line) !important;
+    border-radius: var(--hf-radius-btn) !important;
+    font-family: var(--hf-font-ui) !important;
+    font-weight: 600 !important;
+    -webkit-backdrop-filter: var(--hf-panel-blur);
+    backdrop-filter: var(--hf-panel-blur);
+    transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+@media (hover: hover) {
+    .skip-button:hover {
+        background: var(--hf-btn-hover) !important;
+        color: var(--hf-accent-ink) !important;
+    }
+}
+
+/* Keep the skip button out of the way of the trickplay preview */
+body:has(.videoOsdBottom .sliderBubble:not(.hide)) .skip-button-container {
+    opacity: 0;
+    pointer-events: none;
+}
+
+/* Now-playing bar (music) */
+.nowPlayingBar {
+    background: var(--hf-overlay) !important;
+    -webkit-backdrop-filter: var(--hf-panel-blur);
+    backdrop-filter: var(--hf-panel-blur);
+    border-top: 1px solid var(--hf-line);
+}
+
+.nowPlayingBarTop .mdl-slider-background-lower {
+    background: var(--hf-accent) !important;
+}

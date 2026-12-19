@@ -1,0 +1,2179 @@
+/*! HolyFin v3.0.0 | Switcher (experimental) | Jellyfin 12 Modern layout
+ *  https://github.com/HeiligerG/HolyFin | MIT
+ *  Fonts: SIL Open Font License 1.1 (see assets/fonts)
+ *  Variant follows the Jellyfin theme: all other themes -> vesper, blueradiance -> halo, wmc -> patina
+ */
+@font-face {
+    font-family: "Instrument Serif";
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url("../assets/fonts/instrument-serif/instrument-serif-latin-400-normal.woff2") format("woff2");
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+    font-family: "Instrument Serif";
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url("../assets/fonts/instrument-serif/instrument-serif-latin-ext-400-normal.woff2") format("woff2");
+    unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+    font-family: "Instrument Serif";
+    font-style: italic;
+    font-weight: 400;
+    font-display: swap;
+    src: url("../assets/fonts/instrument-serif/instrument-serif-latin-400-italic.woff2") format("woff2");
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+    font-family: "Instrument Serif";
+    font-style: italic;
+    font-weight: 400;
+    font-display: swap;
+    src: url("../assets/fonts/instrument-serif/instrument-serif-latin-ext-400-italic.woff2") format("woff2");
+    unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+    font-family: "Geist";
+    font-style: normal;
+    font-weight: 100 900;
+    font-display: swap;
+    src: url("../assets/fonts/geist/geist-latin-wght-normal.woff2") format("woff2");
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+    font-family: "Geist";
+    font-style: normal;
+    font-weight: 100 900;
+    font-display: swap;
+    src: url("../assets/fonts/geist/geist-latin-ext-wght-normal.woff2") format("woff2");
+    unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+    font-family: "Geist Mono";
+    font-style: normal;
+    font-weight: 100 900;
+    font-display: swap;
+    src: url("../assets/fonts/geist-mono/geist-mono-latin-wght-normal.woff2") format("woff2");
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+    font-family: "Geist Mono";
+    font-style: normal;
+    font-weight: 100 900;
+    font-display: swap;
+    src: url("../assets/fonts/geist-mono/geist-mono-latin-ext-wght-normal.woff2") format("woff2");
+    unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+    font-family: "Inter";
+    font-style: normal;
+    font-weight: 100 900;
+    font-display: swap;
+    src: url("../assets/fonts/inter/inter-latin-wght-normal.woff2") format("woff2");
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+    font-family: "Inter";
+    font-style: normal;
+    font-weight: 100 900;
+    font-display: swap;
+    src: url("../assets/fonts/inter/inter-latin-ext-wght-normal.woff2") format("woff2");
+    unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+    font-family: "IBM Plex Sans";
+    font-style: normal;
+    font-weight: 100 700;
+    font-display: swap;
+    src: url("../assets/fonts/ibm-plex-sans/ibm-plex-sans-latin-wght-normal.woff2") format("woff2");
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+    font-family: "IBM Plex Sans";
+    font-style: normal;
+    font-weight: 100 700;
+    font-display: swap;
+    src: url("../assets/fonts/ibm-plex-sans/ibm-plex-sans-latin-ext-wght-normal.woff2") format("woff2");
+    unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+    font-family: "IBM Plex Mono";
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url("../assets/fonts/ibm-plex-mono/ibm-plex-mono-latin-400-normal.woff2") format("woff2");
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+    font-family: "IBM Plex Mono";
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url("../assets/fonts/ibm-plex-mono/ibm-plex-mono-latin-ext-400-normal.woff2") format("woff2");
+    unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+    font-family: "IBM Plex Mono";
+    font-style: normal;
+    font-weight: 500;
+    font-display: swap;
+    src: url("../assets/fonts/ibm-plex-mono/ibm-plex-mono-latin-500-normal.woff2") format("woff2");
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+    font-family: "IBM Plex Mono";
+    font-style: normal;
+    font-weight: 500;
+    font-display: swap;
+    src: url("../assets/fonts/ibm-plex-mono/ibm-plex-mono-latin-ext-500-normal.woff2") format("woff2");
+    unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+/* ===== vesper (default) ===== */
+
+
+/* ---------------------------------------------------------------- TOKENS */
+html[data-theme] {
+    /* Surfaces */
+    --hf-ink: #07080a;
+    --hf-surface: #111318;
+    --hf-raised: #1a1d23;
+    --hf-field: #14161b;
+    --hf-overlay: #111318;
+    --hf-drawer-bg: #0b0c0f;
+    --hf-hover: rgb(237 230 216 / 0.06);
+    --hf-hover-strong: rgb(237 230 216 / 0.11);
+    --hf-line: rgb(237 230 216 / 0.10);
+    --hf-line-strong: rgb(237 230 216 / 0.22);
+    --hf-bg-image: radial-gradient(1400px 700px at 50% -20%, rgb(242 227 198 / 0.045), transparent 70%);
+
+    /* Text */
+    --hf-text: #ede6d8;
+    --hf-text-2: #a39e94;
+    --hf-text-3: #7c776f;
+
+    /* Light (accent) */
+    --hf-accent: #f2e3c6;
+    --hf-accent-hover: #fff4dd;
+    --hf-accent-dark: #d9c8a6;
+    --hf-accent-ink: #07080a;
+    --hf-accent-2: #d9c8a6;
+    --hf-accent-soft: rgb(242 227 198 / 0.12);
+    --hf-btn-hover: #fff4dd;
+    --hf-signal: #b23a48;
+    --hf-star: #f2e3c6;
+    --hf-progress: #f2e3c6;
+    --hf-progress-height: 2px;
+
+    /* Shape */
+    --hf-radius-card: 4px;
+    --hf-radius: 10px;
+    --hf-radius-sm: 6px;
+    --hf-radius-btn: 999px;
+    --hf-radius-pill: 999px;
+    --hf-radius-tag: 3px;
+    --hf-radius-person: 50%;
+
+    /* Type */
+    --hf-font-ui: "Geist", "Noto Sans", system-ui, sans-serif;
+    --hf-font-display: "Instrument Serif", "Cormorant Garamond", Georgia, serif;
+    --hf-font-mono: "Geist Mono", ui-monospace, "SFMono-Regular", monospace;
+    --hf-title-weight: 400;
+    --hf-title-tracking: -0.005em;
+    --hf-title-size-mobile: 1.7rem;
+    --hf-detail-title-size: clamp(2.8rem, 4.6vw, 4.6rem);
+    --hf-detail-title-size-mobile: 2.3rem;
+    --hf-detail-title-weight: 400;
+    --hf-detail-section-size: 1.9rem;
+    --hf-login-title-style: italic;
+    --hf-login-title-size: 2.4rem;
+    --hf-meta-font: var(--hf-font-mono);
+    --hf-meta-tracking: 0.02em;
+
+    /* App bar & navigation */
+    --hf-appbar-bg: transparent;
+    --hf-appbar-line: transparent;
+    --hf-appbar-blur: none;
+    --hf-panel-blur: none;
+    --hf-nav-font: var(--hf-font-ui);
+    --hf-nav-size: 0.75rem;
+    --hf-nav-weight: 500;
+    --hf-nav-tracking: 0.1em;
+    --hf-nav-case: uppercase;
+    --hf-nav-padding: 0.55em 0.9em;
+    --hf-nav-radius: 0;
+    --hf-nav-icons: none;
+    --hf-nav-hover-bg: transparent;
+    --hf-nav-active-fg: var(--hf-text);
+    --hf-nav-active-bg: transparent;
+    --hf-nav-active-shadow: inset 0 -2px 0 var(--hf-accent);
+
+    /* Cards */
+    --hf-card-hover-shadow: 0 0 0 1px var(--hf-accent), 0 0 24px rgb(242 227 198 / 0.12);
+    --hf-card-hover-filter: brightness(1.06);
+    --hf-card-bg-1: #15171c;
+    --hf-card-bg-2: #1b1a18;
+    --hf-card-bg-3: #121519;
+    --hf-card-bg-4: #1a1716;
+    --hf-card-bg-5: #16181d;
+    --hf-badge-bg: #f2e3c6;
+    --hf-badge-fg: #07080a;
+
+    /* Detail page */
+    --hf-backdrop-veil: radial-gradient(130% 85% at 65% 0%, transparent 0%, rgb(7 8 10 / 0.5) 60%, rgb(7 8 10 / 0.9) 100%),
+        linear-gradient(180deg, rgb(7 8 10 / 0.12) 0%, rgb(7 8 10 / 0.66) 40%, rgb(7 8 10 / 0.93) 62%, rgb(7 8 10 / 0.97) 100%);
+    --hf-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    --hf-grain-opacity: 0.05;
+    --hf-ribbon-bg: transparent;
+    --hf-chip-bg: transparent;
+    --hf-chip-line: var(--hf-line-strong);
+    --hf-detail-btn-bg: transparent;
+    --hf-detail-btn-radius: 50%;
+    --hf-play-bg: var(--hf-accent);
+    --hf-play-bg-hover: var(--hf-accent-hover);
+    --hf-play-shadow: 0 0 32px rgb(242 227 198 / 0.18);
+    --hf-hero-veil: linear-gradient(90deg, rgb(7 8 10 / 0.92) 0%, rgb(7 8 10 / 0.35) 60%, transparent 100%);
+
+    /* Player */
+    --hf-slider-height: 2px;
+    --hf-slider-thumb: var(--hf-accent);
+    --hf-chapter-markers: none;
+    --hf-skip-bg: rgb(7 8 10 / 0.6);
+    --hf-skip-fg: var(--hf-text);
+    --hf-skip-line: var(--hf-accent);
+
+    /* Plugins */
+    --hf-tag-bg: rgb(7 8 10 / 0.82);
+    --hf-tag-fg: var(--hf-text-2);
+    --hf-tag-line: var(--hf-line-strong);
+    --hf-pause-blur: 8px;
+
+    /* Effects & logo */
+    --hf-shadow: 0 18px 48px rgb(0 0 0 / 0.6);
+    --hf-logo-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Cellipse cx='78' cy='20' rx='27' ry='7.5' fill='none' stroke='%23000' stroke-width='9' transform='rotate(-10 78 20)'/%3E%3Cpath fill='%23000' fill-rule='evenodd' d='M14 114 C 22 84, 46 50, 92 38 C 80 62, 84 94, 116 114 Q 65 106 14 114 Z'/%3E%3C/svg%3E");
+    --hf-logo-fill: #ede6d8;
+    --hf-logo-wordmark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 408 128'%3E%3Cellipse cx='78' cy='20' rx='27' ry='7.5' fill='none' stroke='%23F2E3C6' stroke-width='7.0' transform='rotate(-10 78 20)'/%3E%3Cpath fill='%23EDE6D8' fill-rule='evenodd' d='M14 114 C 22 84, 46 50, 92 38 C 80 62, 84 94, 116 114 Q 65 106 14 114 Z M54 76 L54 102 L76 89 Z'/%3E%3Cpath fill='%23EDE6D8' d='M151.128 96.0Q149.748 96.0 149.748 94.988Q149.748 94.16 150.944 93.884L153.06 93.516Q154.992 93.148 155.58999999999997 92.50399999999999Q156.188 91.86 156.188 89.928V35.832Q156.188 33.9 155.58999999999997 33.256Q154.992 32.612 153.06 32.244L150.944 31.876000000000005Q149.748 31.599999999999994 149.748 30.772000000000006Q149.748 29.760000000000005 151.128 29.760000000000005H167.964Q169.344 29.760000000000005 169.344 30.864000000000004Q169.344 31.692000000000007 168.332 31.876000000000005L165.848 32.244Q163.916 32.52 163.31799999999998 33.256Q162.72 33.992000000000004 162.72 35.924V59.016Q162.72 60.304 164.008 60.304H182.224Q183.512 60.304 183.512 59.016V35.924Q183.512 33.992000000000004 182.914 33.256Q182.316 32.52 180.38400000000001 32.244L177.9 31.876000000000005Q176.888 31.692000000000007 176.888 30.864000000000004Q176.888 29.760000000000005 178.268 29.760000000000005H195.10399999999998Q196.484 29.760000000000005 196.484 30.772000000000006Q196.484 31.599999999999994 195.288 31.876000000000005L193.172 32.244Q191.24 32.612 190.642 33.256Q190.04399999999998 33.9 190.04399999999998 35.832V89.928Q190.04399999999998 91.86 190.642 92.50399999999999Q191.24 93.148 193.172 93.516L195.288 93.884Q196.484 94.16 196.484 94.988Q196.484 96.0 195.10399999999998 96.0H178.268Q176.888 96.0 176.888 94.896Q176.888 94.068 177.9 93.884L180.38400000000001 93.516Q182.316 93.24 182.914 92.50399999999999Q183.512 91.768 183.512 89.836V64.352Q183.512 63.064 182.224 63.064H164.008Q162.72 63.064 162.72 64.352V89.836Q162.72 91.768 163.31799999999998 92.50399999999999Q163.916 93.24 165.848 93.516L168.332 93.884Q169.344 94.068 169.344 94.896Q169.344 96.0 167.964 96.0ZM215.988 96.828Q211.29600000000002 96.828 207.57000000000002 93.654Q203.84400000000002 90.48 201.63600000000002 84.96000000000001Q199.42800000000003 79.44 199.42800000000003 72.632Q199.42800000000003 65.824 201.63600000000002 60.396Q203.84400000000002 54.968 207.616 51.748000000000005Q211.388 48.528 215.988 48.528Q220.68 48.528 224.406 51.748000000000005Q228.132 54.968 230.34 60.396Q232.548 65.824 232.548 72.632Q232.548 79.44 230.38600000000002 84.96000000000001Q228.22400000000002 90.48 224.452 93.654Q220.68 96.828 215.988 96.828ZM215.988 94.528Q225.556 94.528 225.556 72.632Q225.556 50.828 215.988 50.828Q206.42000000000002 50.828 206.42000000000002 72.632Q206.42000000000002 94.528 215.988 94.528ZM235.768 96.0Q234.664 96.0 234.664 94.988Q234.664 94.068 235.676 93.884L236.964 93.7Q238.896 93.424 239.81599999999997 92.596Q240.736 91.768 240.736 89.836V37.120000000000005Q240.736 35.464 240.23 34.82Q239.724 34.176 238.436 34.084L236.32 33.808Q235.308 33.624 235.308 32.704Q235.308 31.784000000000006 236.32 31.599999999999994Q238.896 31.048000000000002 240.736 30.312000000000005Q242.576 29.576000000000008 243.772 28.840000000000003Q245.244 27.92 245.98 27.92Q246.992 27.92 246.992 29.391999999999996V89.836Q246.992 91.768 247.58999999999997 92.55Q248.188 93.332 250.12 93.608L252.236 93.884Q253.248 94.068 253.248 94.988Q253.248 96.0 252.144 96.0ZM260.884 114.86Q258.4 114.86 256.928 113.158Q255.456 111.456 255.456 109.248Q255.456 107.5 256.468 106.304Q257.48 105.108 259.228 105.108Q260.7 105.108 261.344 105.75200000000001Q261.988 106.396 262.264 107.22399999999999Q262.53999999999996 108.05199999999999 262.816 108.696Q263.092 109.34 263.92 109.34Q264.932 109.34 265.76 107.914Q266.58799999999997 106.488 268.06 101.888Q268.98 99.128 269.21000000000004 97.104Q269.44 95.08 269.118 92.78Q268.796 90.48 267.692 87.168L257.664 55.244Q257.02 53.036 256.42199999999997 52.391999999999996Q255.82399999999998 51.748 254.536 51.472L253.15599999999998 51.196Q251.95999999999998 50.92 251.95999999999998 50.0Q251.95999999999998 49.08 253.248 49.08H268.428Q269.716 49.08 269.716 50.0Q269.716 51.012 268.52 51.196L267.048 51.38Q264.84 51.656 264.24199999999996 52.438Q263.644 53.22 264.288 55.244L272.384 82.2Q272.65999999999997 83.12 273.258 83.12Q273.856 83.12 274.132 82.2L281.952 56.9Q282.688 54.416000000000004 282.366 53.17400000000001Q282.044 51.932 279.74399999999997 51.564L277.812 51.196Q276.616 50.92 276.616 50.0Q276.616 49.08 277.904 49.08H289.58799999999997Q290.876 49.08 290.876 50.092Q290.876 51.012 289.772 51.38L288.94399999999996 51.656Q287.56399999999996 52.116 286.644 53.312Q285.724 54.508 284.712 57.452L271.004 100.232Q268.98 106.672 267.37 109.8Q265.76 112.928 264.288 113.894Q262.816 114.86 260.884 114.86Z'/%3E%3Cpath fill='%23F2E3C6' d='M289.03599999999994 96.0Q287.74799999999993 96.0 287.74799999999993 95.08Q287.74799999999993 94.068 289.58799999999997 93.792L291.42799999999994 93.516Q293.45199999999994 93.24 294.2339999999999 92.55Q295.01599999999996 91.86 295.38399999999996 89.928L307.89599999999996 35.832Q308.35599999999994 33.9 307.89599999999996 33.256Q307.4359999999999 32.612 305.59599999999995 32.244L303.756 31.876000000000005Q302.55999999999995 31.599999999999994 302.55999999999995 30.864000000000004Q302.55999999999995 29.760000000000005 304.21599999999995 29.760000000000005H333.8399999999999Q336.13999999999993 29.760000000000005 335.67999999999995 31.876000000000005L332.91999999999996 47.148Q332.64399999999995 48.712 331.4479999999999 48.712Q330.15999999999997 48.712 330.34399999999994 47.516L330.52799999999996 44.296Q330.98799999999994 37.948 328.5039999999999 35.004000000000005Q326.0199999999999 32.06 322.15599999999995 32.06Q318.19999999999993 32.06 316.3599999999999 33.348Q314.5199999999999 34.636 313.8759999999999 37.304L308.90799999999996 59.016Q308.63199999999995 60.304 309.91999999999996 60.304H313.32399999999996Q317.28 60.304 319.21199999999993 55.980000000000004L321.328 51.472Q321.6039999999999 50.92 321.87999999999994 50.598Q322.15599999999995 50.276 322.70799999999997 50.276Q323.16799999999995 50.276 323.53599999999994 50.69Q323.90399999999994 51.104 323.7199999999999 51.84L318.9359999999999 72.356Q318.47599999999994 73.92 317.46399999999994 73.92Q316.35999999999996 73.92 316.35999999999996 72.724V68.30799999999999Q316.35999999999996 65.088 315.5319999999999 64.076Q314.70399999999995 63.064 312.58799999999997 63.064H309.27599999999995Q307.89599999999996 63.064 307.61999999999995 64.352L301.73199999999997 89.468Q301.27199999999993 91.4 301.73199999999997 92.182Q302.19199999999995 92.964 304.0319999999999 93.24L308.90799999999996 93.884Q310.01199999999994 93.976 310.01199999999994 94.896Q310.01199999999994 96.0 308.4479999999999 96.0ZM346.7199999999999 40.34Q344.9719999999999 40.34 343.8219999999999 39.098Q342.6719999999999 37.856 342.6719999999999 36.108000000000004Q342.6719999999999 33.624 344.18999999999994 32.152Q345.70799999999997 30.680000000000007 347.63999999999993 30.680000000000007Q349.47999999999996 30.680000000000007 350.722 31.830000000000005Q351.96399999999994 32.980000000000004 351.96399999999994 34.82Q351.96399999999994 37.396 350.4 38.868Q348.83599999999996 40.34 346.7199999999999 40.34ZM339.17599999999993 96.92Q336.13999999999993 96.92 334.852 94.666Q333.56399999999996 92.412 334.75999999999993 87.26L341.5679999999999 58.096000000000004Q342.02799999999996 56.072 341.70599999999996 54.922Q341.38399999999996 53.772 340.00399999999996 53.772Q338.34799999999996 53.772 336.36999999999995 56.21Q334.39199999999994 58.648 331.90799999999996 65.456Q331.53999999999996 66.652 330.61999999999995 66.652Q329.23999999999995 66.652 329.88399999999996 64.99600000000001Q331.90799999999996 58.648 334.1619999999999 55.06Q336.41599999999994 51.472 338.71599999999995 50.0Q341.01599999999996 48.528 342.9479999999999 48.528Q346.16799999999995 48.528 347.4559999999999 50.782Q348.7439999999999 53.036 347.54799999999994 58.188L340.73999999999995 87.352Q340.2799999999999 89.376 340.6019999999999 90.52600000000001Q340.9239999999999 91.676 342.3039999999999 91.676Q343.9599999999999 91.676 345.93799999999993 89.238Q347.91599999999994 86.8 350.3999999999999 79.992Q350.7679999999999 78.79599999999999 351.68799999999993 78.79599999999999Q353.0679999999999 78.79599999999999 352.4239999999999 80.452Q350.49199999999996 86.708 348.14599999999996 90.342Q345.79999999999995 93.976 343.49999999999994 95.44800000000001Q341.19999999999993 96.92 339.17599999999993 96.92ZM358.40399999999994 94.804 367.14399999999995 58.096000000000004Q367.604 56.072 367.282 54.922Q366.96 53.772 365.58 53.772Q363.924 53.772 361.94599999999997 56.21Q359.96799999999996 58.648 357.484 65.456Q357.116 66.652 356.19599999999997 66.652Q354.816 66.652 355.46 64.99600000000001Q357.484 58.648 359.73799999999994 55.06Q361.99199999999996 51.472 364.292 50.0Q366.592 48.528 368.52399999999994 48.528Q371.55999999999995 48.528 372.84799999999996 50.782Q374.13599999999997 53.036 372.93999999999994 58.188L370.64 68.124Q370.54799999999994 68.768 370.91599999999994 68.86Q371.284 68.952 371.55999999999995 68.4Q375.14799999999997 60.948 378.4599999999999 56.578Q381.77199999999993 52.208 384.71599999999995 50.367999999999995Q387.65999999999997 48.528 390.05199999999996 48.528Q393.45599999999996 48.528 395.02 51.288Q396.58399999999995 54.048 395.02 59.752L388.02799999999996 86.432Q387.38399999999996 89.008 387.9359999999999 90.29599999999999Q388.48799999999994 91.584 389.96 91.584Q391.79999999999995 91.584 393.59399999999994 89.146Q395.388 86.708 397.31999999999994 79.9Q397.59599999999995 78.888 398.51599999999996 78.888Q399.25199999999995 78.888 399.39 79.44Q399.52799999999996 79.992 399.34399999999994 80.728Q397.59599999999995 86.984 395.57199999999995 90.526Q393.54799999999994 94.068 391.47799999999995 95.44800000000001Q389.40799999999996 96.828 387.292 96.828Q383.97999999999996 96.828 382.32399999999996 94.068Q380.66799999999995 91.30799999999999 382.14 85.512L389.22399999999993 58.832Q390.236 55.244 389.546 53.864000000000004Q388.856 52.484 387.568 52.484Q385.544 52.484 382.96799999999996 55.014Q380.39199999999994 57.544000000000004 377.72399999999993 61.914Q375.056 66.28399999999999 372.47999999999996 71.804Q369.90399999999994 77.324 367.83399999999995 83.304Q365.76399999999995 89.284 364.47599999999994 94.988Q364.2 96.0 363.188 96.0H359.41599999999994Q358.128 96.0 358.40399999999994 94.804Z'/%3E%3C/svg%3E");
+    --hf-wordmark-ratio: 408 / 128;
+}
+
+/* =====================================================================
+   BRIDGE: HolyFin tokens -> Jellyfin 12 palette (--jf-*)
+   Jellyfin 12 builds every theme from these MUI variables. The scope
+   selector (filled in by build.py) is more specific than MUI's own
+   [data-theme="..."], so these values win. The *Channel values (R G B)
+   are generated by build.py from the variant's hex tokens.
+   ===================================================================== */
+html[data-theme] {
+    --jf-palette-primary-main: var(--hf-accent);
+    --jf-palette-primary-light: var(--hf-accent-hover);
+    --jf-palette-primary-dark: var(--hf-accent-dark);
+    --jf-palette-primary-contrastText: var(--hf-accent-ink);
+
+    --jf-palette-secondary-main: var(--hf-accent-2);
+    --jf-palette-secondary-light: var(--hf-accent-2);
+    --jf-palette-secondary-dark: var(--hf-accent-2);
+    --jf-palette-secondary-contrastText: var(--hf-ink);
+
+    --jf-palette-error-main: var(--hf-signal);
+    --jf-palette-error-light: var(--hf-signal);
+    --jf-palette-error-dark: var(--hf-signal);
+
+    --jf-palette-background-default: var(--hf-ink);
+    --jf-palette-background-paper: var(--hf-surface);
+    --jf-palette-background-defaultImage: var(--hf-bg-image);
+
+    --jf-palette-text-primary: var(--hf-text);
+    --jf-palette-text-secondary: var(--hf-text-2);
+    --jf-palette-text-disabled: var(--hf-text-3);
+
+    --jf-palette-divider: var(--hf-line);
+
+    --jf-palette-action-active: var(--hf-text);
+    --jf-palette-action-hover: var(--hf-hover);
+    --jf-palette-action-selected: var(--hf-accent-soft);
+    --jf-palette-action-focus: var(--hf-accent-soft);
+    --jf-palette-action-selectedOpacity: 0.16;
+
+    --jf-palette-AppBar-defaultBg: var(--hf-appbar-bg);
+    --jf-palette-AppBar-darkBg: var(--hf-appbar-bg);
+    --jf-palette-AppBar-transparentBg: transparent;
+    --jf-palette-AppBar-gradient: none;
+    --jf-palette-FilledInput-bg: var(--hf-field);
+    --jf-palette-FilledInput-hoverBg: var(--hf-raised);
+    --jf-palette-Button-inheritContainedBg: var(--hf-raised);
+    --jf-palette-Button-inheritContainedHoverBg: var(--hf-raised);
+    --jf-palette-SnackbarContent-bg: var(--hf-raised);
+    --jf-palette-SnackbarContent-color: var(--hf-text);
+    --jf-palette-Tooltip-bg: var(--hf-raised);
+    --jf-palette-starIcon-main: var(--hf-star);
+
+    --jf-card-borderRadius: var(--hf-radius-card);
+    --jf-palette-primary-mainChannel: 242 227 198;
+    --jf-palette-primary-lightChannel: 255 244 221;
+    --jf-palette-primary-darkChannel: 217 200 166;
+    --jf-palette-primary-contrastTextChannel: 7 8 10;
+    --jf-palette-secondary-mainChannel: 217 200 166;
+    --jf-palette-secondary-lightChannel: 217 200 166;
+    --jf-palette-secondary-darkChannel: 217 200 166;
+    --jf-palette-secondary-contrastTextChannel: 7 8 10;
+    --jf-palette-error-mainChannel: 178 58 72;
+    --jf-palette-error-lightChannel: 178 58 72;
+    --jf-palette-error-darkChannel: 178 58 72;
+    --jf-palette-background-defaultChannel: 7 8 10;
+    --jf-palette-background-paperChannel: 17 19 24;
+    --jf-palette-text-primaryChannel: 237 230 216;
+    --jf-palette-text-secondaryChannel: 163 158 148;
+    --jf-palette-dividerChannel: 237 230 216;
+    --jf-palette-action-activeChannel: 237 230 216;
+    --jf-palette-action-selectedChannel: 242 227 198;
+}
+
+/* ===== halo (blueradiance) ===== */
+
+
+/* ---------------------------------------------------------------- TOKENS */
+html[data-theme="blueradiance"] {
+    /* Surfaces */
+    --hf-ink: #0a0e1a;
+    --hf-surface: #141a30;
+    --hf-raised: #1b2240;
+    --hf-field: rgb(148 163 255 / 0.07);
+    --hf-overlay: rgb(20 26 48 / 0.94);
+    --hf-drawer-bg: rgb(14 19 38 / 0.94);
+    --hf-hover: rgb(148 163 255 / 0.08);
+    --hf-hover-strong: rgb(148 163 255 / 0.16);
+    --hf-line: rgb(148 163 255 / 0.12);
+    --hf-line-strong: rgb(148 163 255 / 0.24);
+    --hf-bg-image: radial-gradient(1200px 640px at 8% -12%, rgb(79 70 229 / 0.18), transparent 60%),
+        radial-gradient(900px 520px at 100% 0%, rgb(34 211 238 / 0.07), transparent 60%);
+
+    /* Text */
+    --hf-text: #e6e9f5;
+    --hf-text-2: #9aa3bf;
+    --hf-text-3: #7d86a6;
+
+    /* Accent */
+    --hf-accent: #2f6fe8;
+    --hf-accent-hover: #60a5fa;
+    --hf-accent-dark: #2563eb;
+    --hf-accent-ink: #ffffff;
+    --hf-accent-2: #22d3ee;
+    --hf-accent-soft: rgb(59 130 246 / 0.16);
+    --hf-btn-hover: #2563eb;
+    --hf-signal: #f43f5e;
+    --hf-star: #fbbf24;
+    --hf-progress: linear-gradient(90deg, #4f46e5 0%, #3b82f6 55%, #22d3ee 100%);
+    --hf-progress-height: 4px;
+
+    /* Shape */
+    --hf-radius-card: 0.75rem;
+    --hf-radius: 0.9rem;
+    --hf-radius-sm: 0.5rem;
+    --hf-radius-btn: 0.6rem;
+    --hf-radius-pill: 999px;
+    --hf-radius-tag: 0.4rem;
+    --hf-radius-person: 50%;
+
+    /* Type */
+    --hf-font-ui: "Inter", "Noto Sans", system-ui, sans-serif;
+    --hf-font-display: "Inter", "Noto Sans", system-ui, sans-serif;
+    --hf-font-mono: ui-monospace, "SFMono-Regular", Menlo, monospace;
+    --hf-title-weight: 650;
+    --hf-title-tracking: -0.015em;
+    --hf-title-size-mobile: 1.3rem;
+    --hf-detail-title-size: clamp(2.2rem, 3.4vw, 3.4rem);
+    --hf-detail-title-size-mobile: 1.9rem;
+    --hf-detail-title-weight: 750;
+    --hf-detail-section-size: 1.35rem;
+    --hf-login-title-style: normal;
+    --hf-login-title-size: 1.7rem;
+    --hf-meta-font: var(--hf-font-ui);
+    --hf-meta-tracking: 0;
+
+    /* App bar & navigation */
+    --hf-appbar-bg: rgb(12 16 32 / 0.72);
+    --hf-appbar-line: rgb(148 163 255 / 0.12);
+    --hf-appbar-blur: blur(18px) saturate(140%);
+    --hf-panel-blur: blur(16px);
+    --hf-nav-font: var(--hf-font-ui);
+    --hf-nav-size: 0.9375rem;
+    --hf-nav-weight: 550;
+    --hf-nav-tracking: 0;
+    --hf-nav-case: none;
+    --hf-nav-padding: 0.35em 0.85em;
+    --hf-nav-radius: 999px;
+    --hf-nav-icons: inherit;
+    --hf-nav-hover-bg: rgb(148 163 255 / 0.1);
+    --hf-nav-active-fg: #bfdbfe;
+    --hf-nav-active-bg: rgb(59 130 246 / 0.16);
+    --hf-nav-active-shadow: inset 0 0 0 1px rgb(96 165 250 / 0.35);
+
+    /* Cards */
+    --hf-card-hover-shadow: 0 0 0 2px rgb(96 165 250 / 0.55), 0 10px 26px rgb(0 0 0 / 0.45);
+    --hf-card-hover-filter: none;
+    --hf-card-bg-1: #1e1b4b;
+    --hf-card-bg-2: #1e3a8a;
+    --hf-card-bg-3: #172554;
+    --hf-card-bg-4: #164e63;
+    --hf-card-bg-5: #312e81;
+    --hf-badge-bg: #3b82f6;
+    --hf-badge-fg: #ffffff;
+
+    /* Detail page */
+    --hf-backdrop-veil: linear-gradient(180deg, rgb(10 14 26 / 0.2) 0%, rgb(10 14 26 / 0.65) 60%, rgb(10 14 26 / 0.95) 100%);
+    --hf-grain: none;
+    --hf-grain-opacity: 0;
+    --hf-ribbon-bg: transparent;
+    --hf-chip-bg: rgb(148 163 255 / 0.12);
+    --hf-chip-line: transparent;
+    --hf-detail-btn-bg: rgb(148 163 255 / 0.1);
+    --hf-detail-btn-radius: 0.75rem;
+    --hf-play-bg: linear-gradient(135deg, #4f46e5 0%, #2f6fe8 55%, #0e7490 100%);
+    --hf-play-bg-hover: linear-gradient(135deg, #6366f1 0%, #3b82f6 55%, #0891b2 100%);
+    --hf-play-shadow: 0 8px 22px rgb(59 130 246 / 0.4);
+    --hf-hero-veil: linear-gradient(90deg, rgb(10 14 26 / 0.9) 0%, rgb(10 14 26 / 0.35) 60%, transparent 100%);
+
+    /* Player */
+    --hf-slider-height: 4px;
+    --hf-slider-thumb: #ffffff;
+    --hf-chapter-markers: none;
+    --hf-skip-bg: rgb(14 19 38 / 0.85);
+    --hf-skip-fg: var(--hf-text);
+    --hf-skip-line: rgb(148 163 255 / 0.24);
+
+    /* Plugins */
+    --hf-tag-bg: rgb(12 16 32 / 0.78);
+    --hf-tag-fg: var(--hf-text);
+    --hf-tag-line: rgb(148 163 255 / 0.24);
+    --hf-pause-blur: 16px;
+
+    /* Effects & logo */
+    --hf-shadow: 0 12px 32px rgb(0 0 0 / 0.45);
+    --hf-logo-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Cellipse cx='78' cy='20' rx='27' ry='7.5' fill='none' stroke='%23000' stroke-width='9' transform='rotate(-10 78 20)'/%3E%3Cpath fill='%23000' fill-rule='evenodd' d='M14 114 C 22 84, 46 50, 92 38 C 80 62, 84 94, 116 114 Q 65 106 14 114 Z'/%3E%3C/svg%3E");
+    --hf-logo-fill: linear-gradient(45deg, #4f46e5 0%, #3b82f6 50%, #22d3ee 100%);
+    --hf-logo-wordmark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 423 128'%3E%3Cdefs%3E%3ClinearGradient id='hf' x1='0.1' y1='1' x2='0.9' y2='0'%3E%3Cstop offset='0' stop-color='%234f46e5'/%3E%3Cstop offset='0.5' stop-color='%233b82f6'/%3E%3Cstop offset='1' stop-color='%2322d3ee'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cellipse cx='78' cy='20' rx='27' ry='7.5' fill='none' stroke='url(%23hf)' stroke-width='7.0' transform='rotate(-10 78 20)'/%3E%3Cpath fill='url(%23hf)' fill-rule='evenodd' d='M14 114 C 22 84, 46 50, 92 38 C 80 62, 84 94, 116 114 Q 65 106 14 114 Z M54 76 L54 102 L76 89 Z'/%3E%3Cpath fill='%23f1f5ff' d='M152.9964747428894 96.0V40.70703125H164.33544087409973V63.04248547554016H188.4255633354187V40.70703125H199.76452946662903V96.0H188.4255633354187V72.44290351867676H164.33544087409973V96.0ZM225.80646154403686 96.81047201156616Q219.56468913078308 96.81047201156616 215.00507286310196 94.12857788801193Q210.44545659542084 91.4466837644577 207.98028448343277 86.63248413801193Q205.5151123714447 81.81828451156616 205.5151123714447 75.43547201156616Q205.5151123714447 69.00144612789154 207.98028448343277 64.1787109375Q210.44545659542084 59.35597574710846 215.00507286310196 56.67408162355423Q219.56468913078308 53.9921875 225.80646154403686 53.9921875Q232.0653050851822 53.9921875 236.61341866970062 56.67408162355423Q241.16153225421905 59.35597574710846 243.62670436620712 64.1787109375Q246.0918764781952 69.00144612789154 246.0918764781952 75.43547201156616Q246.0918764781952 81.81828451156616 243.62670436620712 86.63248413801193Q241.16153225421905 91.4466837644577 236.61341866970062 94.12857788801193Q232.0653050851822 96.81047201156616 225.80646154403686 96.81047201156616ZM225.80646154403686 88.0505462884903Q228.77748784542084 88.0505462884903 230.77511444807052 86.39915871620178Q232.7727410507202 84.74777114391327 233.77099546909332 81.88215911388397Q234.76924988746643 79.01654708385468 234.76924988746643 75.39539551734924Q234.76924988746643 71.73713457584381 233.77099546909332 68.88450878858566Q232.7727410507202 66.03188300132751 230.77511444807052 64.39199811220169Q228.77748784542084 62.75211322307587 225.80646154403686 62.75211322307587Q222.83246812343597 62.75211322307587 220.8418935251236 64.39199811220169Q218.85131892681122 66.03188300132751 217.8530645084381 68.87597322463989Q216.854810090065 71.72006344795227 216.854810090065 75.39539551734924Q216.854810090065 79.01654708385468 217.8530645084381 81.88215911388397Q218.85131892681122 84.74777114391327 220.8418935251236 86.39915871620178Q222.83246812343597 88.0505462884903 225.80646154403686 88.0505462884903ZM262.69603652000427 40.70703125V96.0H251.56785816192627V40.70703125ZM269.59631923198697 110.68864667415619 272.14495686054227 102.29461205005646 273.5112971401214 102.66050314903259Q275.7727334833145 103.24014914035797 277.50277009963986 102.97889995574951Q279.23280671596524 102.71765077114105 280.2882087564468 101.56799173355103Q281.3436107969284 100.418332695961 281.56407228469845 98.35130381584167L281.8899276590347 96.1224650144577L266.30472174644467 54.51171875H278.12387422084805L285.0923484897613 76.0493825674057Q286.38227525711056 80.12917828559875 287.17679390668866 84.20488911867142Q287.97131255626675 88.28059995174408 288.9873696899414 92.7247828245163H286.39788321018216Q287.4139403438568 88.28059995174408 288.407357904911 84.17631530761719Q289.40077546596524 80.0720306634903 290.7337458467483 76.0493825674057L298.03693607807156 54.51171875H309.71878794193265L292.09923223018643 100.89477956295013Q290.83751348018643 104.23759043216705 288.8644165730476 106.6919914484024Q286.8913196659088 109.14639246463776 283.9623007512092 110.47749310731888Q281.0332818365097 111.80859375 276.8592698907852 111.80859375Q274.65721670150754 111.80859375 272.71716466903683 111.48871338367462Q270.77711263656613 111.16883301734924 269.59631923198697 110.68864667415619Z'/%3E%3Cpath fill='%2338bdf8' d='M315.1347559928894 96.0V40.70703125H351.5159251928329V50.1074492931366H326.4737221240997V65.54657554626465H349.07264068126676V74.78668761253357H326.4737221240997V96.0ZM357.2048894119263 96.0V54.51171875H368.3330677700043V96.0ZM362.76601147174836 49.103342175483704Q360.2522476863861 49.103342175483704 358.45839762210846 47.42272022983732Q356.6645475578308 45.74209828419093 356.6645475578308 43.38922756028598Q356.6645475578308 40.98833906650543 358.45839762210846 39.3273389339447Q360.2522476863861 37.66633880138397 362.76601147174836 37.66633880138397Q365.29112117154256 37.66633880138397 367.08783384255 39.325191978897365Q368.88454651355744 40.98404515641076 368.88454651355744 43.38818019628525Q368.88454651355744 45.744232535362244 367.08783384255 47.423787355422974Q365.29112117154256 49.103342175483704 362.76601147174836 49.103342175483704ZM386.6487708950043 71.9783251285553V96.0H375.5205925369263V54.51171875H386.02831682205203L386.20569392681125 64.86893308162689H385.5384567642212Q387.17053767681125 59.67805087566376 390.4970293903351 56.83511918783188Q393.823521103859 53.9921875 399.0774444007874 53.9921875Q403.39103325843814 53.9921875 406.5954257512093 55.868060290813446Q409.79981824398044 57.74393308162689 411.57253268003467 61.24371701478958Q413.3452471160889 64.74350094795227 413.3452471160889 69.61226725578308V96.0H402.2170687580109V71.55154693126678Q402.2170687580109 67.68619692325592 400.2231612467766 65.48818784952164Q398.22925373554233 63.29017877578735 394.70902499198917 63.29017877578735Q392.3614606523514 63.29017877578735 390.53751244783405 64.31849056482315Q388.7135642433167 65.34680235385895 387.6811675691605 67.28207868337631Q386.6487708950043 69.21735501289368 386.6487708950043 71.9783251285553Z'/%3E%3C/svg%3E");
+    --hf-wordmark-ratio: 423 / 128;
+}
+
+/* =====================================================================
+   BRIDGE: HolyFin tokens -> Jellyfin 12 palette (--jf-*)
+   Jellyfin 12 builds every theme from these MUI variables. The scope
+   selector (filled in by build.py) is more specific than MUI's own
+   [data-theme="..."], so these values win. The *Channel values (R G B)
+   are generated by build.py from the variant's hex tokens.
+   ===================================================================== */
+html[data-theme="blueradiance"] {
+    --jf-palette-primary-main: var(--hf-accent);
+    --jf-palette-primary-light: var(--hf-accent-hover);
+    --jf-palette-primary-dark: var(--hf-accent-dark);
+    --jf-palette-primary-contrastText: var(--hf-accent-ink);
+
+    --jf-palette-secondary-main: var(--hf-accent-2);
+    --jf-palette-secondary-light: var(--hf-accent-2);
+    --jf-palette-secondary-dark: var(--hf-accent-2);
+    --jf-palette-secondary-contrastText: var(--hf-ink);
+
+    --jf-palette-error-main: var(--hf-signal);
+    --jf-palette-error-light: var(--hf-signal);
+    --jf-palette-error-dark: var(--hf-signal);
+
+    --jf-palette-background-default: var(--hf-ink);
+    --jf-palette-background-paper: var(--hf-surface);
+    --jf-palette-background-defaultImage: var(--hf-bg-image);
+
+    --jf-palette-text-primary: var(--hf-text);
+    --jf-palette-text-secondary: var(--hf-text-2);
+    --jf-palette-text-disabled: var(--hf-text-3);
+
+    --jf-palette-divider: var(--hf-line);
+
+    --jf-palette-action-active: var(--hf-text);
+    --jf-palette-action-hover: var(--hf-hover);
+    --jf-palette-action-selected: var(--hf-accent-soft);
+    --jf-palette-action-focus: var(--hf-accent-soft);
+    --jf-palette-action-selectedOpacity: 0.16;
+
+    --jf-palette-AppBar-defaultBg: var(--hf-appbar-bg);
+    --jf-palette-AppBar-darkBg: var(--hf-appbar-bg);
+    --jf-palette-AppBar-transparentBg: transparent;
+    --jf-palette-AppBar-gradient: none;
+    --jf-palette-FilledInput-bg: var(--hf-field);
+    --jf-palette-FilledInput-hoverBg: var(--hf-raised);
+    --jf-palette-Button-inheritContainedBg: var(--hf-raised);
+    --jf-palette-Button-inheritContainedHoverBg: var(--hf-raised);
+    --jf-palette-SnackbarContent-bg: var(--hf-raised);
+    --jf-palette-SnackbarContent-color: var(--hf-text);
+    --jf-palette-Tooltip-bg: var(--hf-raised);
+    --jf-palette-starIcon-main: var(--hf-star);
+
+    --jf-card-borderRadius: var(--hf-radius-card);
+    --jf-palette-primary-mainChannel: 47 111 232;
+    --jf-palette-primary-lightChannel: 96 165 250;
+    --jf-palette-primary-darkChannel: 37 99 235;
+    --jf-palette-primary-contrastTextChannel: 255 255 255;
+    --jf-palette-secondary-mainChannel: 34 211 238;
+    --jf-palette-secondary-lightChannel: 34 211 238;
+    --jf-palette-secondary-darkChannel: 34 211 238;
+    --jf-palette-secondary-contrastTextChannel: 10 14 26;
+    --jf-palette-error-mainChannel: 244 63 94;
+    --jf-palette-error-lightChannel: 244 63 94;
+    --jf-palette-error-darkChannel: 244 63 94;
+    --jf-palette-background-defaultChannel: 10 14 26;
+    --jf-palette-background-paperChannel: 20 26 48;
+    --jf-palette-text-primaryChannel: 230 233 245;
+    --jf-palette-text-secondaryChannel: 154 163 191;
+    --jf-palette-dividerChannel: 230 233 245;
+    --jf-palette-action-activeChannel: 230 233 245;
+    --jf-palette-action-selectedChannel: 47 111 232;
+}
+
+/* ===== patina (wmc) ===== */
+
+
+/* ---------------------------------------------------------------- TOKENS */
+html[data-theme="wmc"] {
+    /* Surfaces */
+    --hf-ink: #0c0e0e;
+    --hf-surface: #151918;
+    --hf-raised: #1d2221;
+    --hf-field: #121514;
+    --hf-overlay: #151918;
+    --hf-drawer-bg: #0f1211;
+    --hf-hover: rgb(230 236 234 / 0.05);
+    --hf-hover-strong: rgb(230 236 234 / 0.1);
+    --hf-line: rgb(230 236 234 / 0.09);
+    --hf-line-strong: rgb(230 236 234 / 0.2);
+    --hf-bg-image: none;
+
+    /* Text */
+    --hf-text: #e6ecea;
+    --hf-text-2: #9aa5a2;
+    --hf-text-3: #7d8885;
+
+    /* Accent: verdigris */
+    --hf-accent: #6fbfae;
+    --hf-accent-hover: #8fd3c4;
+    --hf-accent-dark: #4f9e8e;
+    --hf-accent-ink: #0c0e0e;
+    --hf-accent-2: #c9a86a;
+    --hf-accent-soft: rgb(111 191 174 / 0.13);
+    --hf-btn-hover: #8fd3c4;
+    --hf-signal: #d97757;
+    --hf-star: #c9a86a;
+    --hf-progress: #6fbfae;
+    --hf-progress-height: 3px;
+
+    /* Shape */
+    --hf-radius-card: 2px;
+    --hf-radius: 4px;
+    --hf-radius-sm: 2px;
+    --hf-radius-btn: 2px;
+    --hf-radius-pill: 2px;
+    --hf-radius-tag: 2px;
+    --hf-radius-person: 2px;
+
+    /* Type */
+    --hf-font-ui: "IBM Plex Sans", "Noto Sans", system-ui, sans-serif;
+    --hf-font-display: "IBM Plex Sans", "Noto Sans", system-ui, sans-serif;
+    --hf-font-mono: "IBM Plex Mono", ui-monospace, monospace;
+    --hf-title-weight: 500;
+    --hf-title-tracking: -0.005em;
+    --hf-title-size-mobile: 1.2rem;
+    --hf-detail-title-size: clamp(2.2rem, 3.6vw, 3.4rem);
+    --hf-detail-title-size-mobile: 1.9rem;
+    --hf-detail-title-weight: 500;
+    --hf-detail-section-size: 1.2rem;
+    --hf-login-title-style: normal;
+    --hf-login-title-size: 1.4rem;
+    --hf-meta-font: var(--hf-font-mono);
+    --hf-meta-tracking: 0.02em;
+
+    /* App bar & navigation */
+    --hf-appbar-bg: #0c0e0e;
+    --hf-appbar-line: rgb(230 236 234 / 0.09);
+    --hf-appbar-blur: none;
+    --hf-panel-blur: none;
+    --hf-nav-font: var(--hf-font-mono);
+    --hf-nav-size: 0.78rem;
+    --hf-nav-weight: 500;
+    --hf-nav-tracking: 0.06em;
+    --hf-nav-case: uppercase;
+    --hf-nav-padding: 0.45em 0.8em;
+    --hf-nav-radius: 2px;
+    --hf-nav-icons: none;
+    --hf-nav-hover-bg: rgb(230 236 234 / 0.05);
+    --hf-nav-active-fg: #0c0e0e;
+    --hf-nav-active-bg: #6fbfae;
+    --hf-nav-active-shadow: none;
+
+    /* Cards */
+    --hf-card-hover-shadow: 0 0 0 2px #6fbfae;
+    --hf-card-hover-filter: none;
+    --hf-card-bg-1: #18201e;
+    --hf-card-bg-2: #1c1f1e;
+    --hf-card-bg-3: #151c1b;
+    --hf-card-bg-4: #1f1d19;
+    --hf-card-bg-5: #171b1d;
+    --hf-badge-bg: #6fbfae;
+    --hf-badge-fg: #0c0e0e;
+
+    /* Detail page */
+    --hf-backdrop-veil: linear-gradient(180deg, rgb(12 14 14 / 0.35) 0%, rgb(12 14 14 / 0.8) 55%, #0c0e0e 100%);
+    --hf-grain: none;
+    --hf-grain-opacity: 0;
+    --hf-ribbon-bg: transparent;
+    --hf-chip-bg: transparent;
+    --hf-chip-line: var(--hf-line-strong);
+    --hf-detail-btn-bg: transparent;
+    --hf-detail-btn-radius: 2px;
+    --hf-play-bg: var(--hf-accent);
+    --hf-play-bg-hover: var(--hf-accent-hover);
+    --hf-play-shadow: none;
+    --hf-hero-veil: linear-gradient(90deg, rgb(12 14 14 / 0.94) 0%, rgb(12 14 14 / 0.4) 60%, transparent 100%);
+
+    /* Player */
+    --hf-slider-height: 3px;
+    --hf-slider-thumb: var(--hf-accent);
+    --hf-chapter-markers: block;
+    --hf-skip-bg: #151918;
+    --hf-skip-fg: var(--hf-text);
+    --hf-skip-line: var(--hf-accent);
+
+    /* Plugins */
+    --hf-tag-bg: rgb(12 14 14 / 0.88);
+    --hf-tag-fg: var(--hf-text);
+    --hf-tag-line: var(--hf-line-strong);
+    --hf-pause-blur: 0px;
+
+    /* Effects & logo */
+    --hf-shadow: 0 10px 30px rgb(0 0 0 / 0.5);
+    --hf-logo-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Cellipse cx='78' cy='20' rx='27' ry='7.5' fill='none' stroke='%23000' stroke-width='9' transform='rotate(-10 78 20)'/%3E%3Cpath fill='%23000' fill-rule='evenodd' d='M14 114 C 22 84, 46 50, 92 38 C 80 62, 84 94, 116 114 Q 65 106 14 114 Z'/%3E%3C/svg%3E");
+    --hf-logo-fill: #6fbfae;
+    --hf-logo-wordmark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 451 128'%3E%3Cellipse cx='78' cy='20' rx='27' ry='7.5' fill='none' stroke='%236FBFAE' stroke-width='7.0' transform='rotate(-10 78 20)'/%3E%3Cpath fill='%236FBFAE' fill-rule='evenodd' d='M14 114 C 22 84, 46 50, 92 38 C 80 62, 84 94, 116 114 Q 65 106 14 114 Z M54 76 L54 102 L76 89 Z'/%3E%3Cpath fill='%23E6ECEA' d='M176.128 78.194H162.672V96.0H156.176V55.516H162.672V72.74199999999999H176.128V55.516H182.624V96.0H176.128ZM211.16 96.696Q207.332 96.696 204.519 95.275Q201.706 93.854 199.879 91.186Q198.052 88.518 197.182 84.632Q196.31199999999998 80.746 196.31199999999998 75.758Q196.31199999999998 70.828 197.182 66.913Q198.052 62.998 199.879 60.33Q201.706 57.662 204.519 56.241Q207.332 54.82 211.16 54.82Q214.988 54.82 217.801 56.241Q220.614 57.662 222.441 60.33Q224.268 62.998 225.13799999999998 66.913Q226.00799999999998 70.828 226.00799999999998 75.758Q226.00799999999998 80.746 225.13799999999998 84.632Q224.268 88.518 222.441 91.186Q220.614 93.854 217.801 95.275Q214.988 96.696 211.16 96.696ZM211.16 91.30199999999999Q215.51 91.30199999999999 217.308 88.025Q219.106 84.748 219.106 79.122V72.336Q219.106 66.768 217.308 63.491Q215.51 60.214 211.16 60.214Q206.81 60.214 205.012 63.491Q203.214 66.768 203.214 72.336V79.18Q203.214 84.748 205.012 88.025Q206.81 91.30199999999999 211.16 91.30199999999999ZM241.784 96.0V55.516H248.27999999999997V90.548H266.724V96.0ZM291.43199999999996 96.0V80.746L277.976 55.516H285.226L290.388 65.608L294.56399999999996 74.25H294.912L299.14599999999996 65.608L304.308 55.516H311.38399999999996L297.928 80.746V96.0ZM324.02799999999996 96.0V55.516H350.06999999999994V60.967999999999996H330.52399999999994V72.74199999999999H348.272V78.194H330.52399999999994V96.0ZM365.43999999999994 96.0V91.07H374.95199999999994V60.446H365.43999999999994V55.516H390.96V60.446H381.448V91.07H390.96V96.0ZM412.94199999999995 64.854H412.41999999999996V96.0H406.73599999999993V55.516H415.08799999999997L426.97799999999995 86.662H427.49999999999994V55.516H433.18399999999997V96.0H424.83199999999994Z'/%3E%3C/svg%3E");
+    --hf-wordmark-ratio: 451 / 128;
+}
+
+/* =====================================================================
+   BRIDGE: HolyFin tokens -> Jellyfin 12 palette (--jf-*)
+   Jellyfin 12 builds every theme from these MUI variables. The scope
+   selector (filled in by build.py) is more specific than MUI's own
+   [data-theme="..."], so these values win. The *Channel values (R G B)
+   are generated by build.py from the variant's hex tokens.
+   ===================================================================== */
+html[data-theme="wmc"] {
+    --jf-palette-primary-main: var(--hf-accent);
+    --jf-palette-primary-light: var(--hf-accent-hover);
+    --jf-palette-primary-dark: var(--hf-accent-dark);
+    --jf-palette-primary-contrastText: var(--hf-accent-ink);
+
+    --jf-palette-secondary-main: var(--hf-accent-2);
+    --jf-palette-secondary-light: var(--hf-accent-2);
+    --jf-palette-secondary-dark: var(--hf-accent-2);
+    --jf-palette-secondary-contrastText: var(--hf-ink);
+
+    --jf-palette-error-main: var(--hf-signal);
+    --jf-palette-error-light: var(--hf-signal);
+    --jf-palette-error-dark: var(--hf-signal);
+
+    --jf-palette-background-default: var(--hf-ink);
+    --jf-palette-background-paper: var(--hf-surface);
+    --jf-palette-background-defaultImage: var(--hf-bg-image);
+
+    --jf-palette-text-primary: var(--hf-text);
+    --jf-palette-text-secondary: var(--hf-text-2);
+    --jf-palette-text-disabled: var(--hf-text-3);
+
+    --jf-palette-divider: var(--hf-line);
+
+    --jf-palette-action-active: var(--hf-text);
+    --jf-palette-action-hover: var(--hf-hover);
+    --jf-palette-action-selected: var(--hf-accent-soft);
+    --jf-palette-action-focus: var(--hf-accent-soft);
+    --jf-palette-action-selectedOpacity: 0.16;
+
+    --jf-palette-AppBar-defaultBg: var(--hf-appbar-bg);
+    --jf-palette-AppBar-darkBg: var(--hf-appbar-bg);
+    --jf-palette-AppBar-transparentBg: transparent;
+    --jf-palette-AppBar-gradient: none;
+    --jf-palette-FilledInput-bg: var(--hf-field);
+    --jf-palette-FilledInput-hoverBg: var(--hf-raised);
+    --jf-palette-Button-inheritContainedBg: var(--hf-raised);
+    --jf-palette-Button-inheritContainedHoverBg: var(--hf-raised);
+    --jf-palette-SnackbarContent-bg: var(--hf-raised);
+    --jf-palette-SnackbarContent-color: var(--hf-text);
+    --jf-palette-Tooltip-bg: var(--hf-raised);
+    --jf-palette-starIcon-main: var(--hf-star);
+
+    --jf-card-borderRadius: var(--hf-radius-card);
+    --jf-palette-primary-mainChannel: 111 191 174;
+    --jf-palette-primary-lightChannel: 143 211 196;
+    --jf-palette-primary-darkChannel: 79 158 142;
+    --jf-palette-primary-contrastTextChannel: 12 14 14;
+    --jf-palette-secondary-mainChannel: 201 168 106;
+    --jf-palette-secondary-lightChannel: 201 168 106;
+    --jf-palette-secondary-darkChannel: 201 168 106;
+    --jf-palette-secondary-contrastTextChannel: 12 14 14;
+    --jf-palette-error-mainChannel: 217 119 87;
+    --jf-palette-error-lightChannel: 217 119 87;
+    --jf-palette-error-darkChannel: 217 119 87;
+    --jf-palette-background-defaultChannel: 12 14 14;
+    --jf-palette-background-paperChannel: 21 25 24;
+    --jf-palette-text-primaryChannel: 230 236 234;
+    --jf-palette-text-secondaryChannel: 154 165 162;
+    --jf-palette-dividerChannel: 230 236 234;
+    --jf-palette-action-activeChannel: 230 236 234;
+    --jf-palette-action-selectedChannel: 111 191 174;
+}
+
+/* ===== core/10-base.css ===== */
+/* =====================================================================
+   BASE: fonts, text, selection, scrollbars, focus
+   MUI compiles its font in, so the font is set per component.
+   ===================================================================== */
+html,
+body,
+button,
+input,
+select,
+textarea,
+.MuiTypography-root,
+.MuiButtonBase-root,
+.MuiInputBase-root,
+.MuiFormLabel-root,
+.MuiListItemText-primary,
+.MuiListItemText-secondary,
+.MuiTab-root,
+.MuiChip-label {
+    font-family: var(--hf-font-ui) !important;
+}
+
+html {
+    background-color: var(--hf-ink);
+    color: var(--hf-text-2);
+    font-optical-sizing: auto;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+::selection {
+    background: var(--hf-accent);
+    color: var(--hf-accent-ink);
+}
+
+* {
+    scrollbar-width: thin;
+    scrollbar-color: var(--hf-raised) transparent;
+}
+
+::-webkit-scrollbar {
+    width: 0.55em;
+    height: 0.55em;
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--hf-raised);
+    border-radius: var(--hf-radius-pill);
+}
+
+::-webkit-scrollbar-track,
+::-webkit-scrollbar-track-piece,
+::-webkit-scrollbar-corner {
+    background: transparent;
+}
+
+/* Headings */
+.sectionTitle,
+.itemName,
+.pageTitle,
+h1,
+h2,
+h3 {
+    color: var(--hf-text);
+}
+
+.sectionTitle {
+    font-family: var(--hf-font-display);
+    font-weight: var(--hf-title-weight);
+    letter-spacing: var(--hf-title-tracking);
+}
+
+.secondaryText,
+.cardText-secondary,
+.fieldDescription,
+.listItemBodyText.secondary,
+.itemMiscInfo,
+.itemOverview,
+.itemGenres,
+.itemExternalLinks {
+    color: var(--hf-text-2);
+}
+
+.fieldDescription {
+    color: var(--hf-text-3);
+}
+
+a {
+    color: var(--hf-accent-hover);
+}
+
+/* Keyboard focus: one consistent ring everywhere */
+:focus-visible {
+    outline: 2px solid var(--hf-accent);
+    outline-offset: 2px;
+}
+
+.MuiButtonBase-root.Mui-focusVisible {
+    outline: 2px solid var(--hf-accent);
+    outline-offset: 2px;
+}
+
+/* Page background */
+.backgroundContainer:not(.withBackdrop) {
+    background-color: var(--hf-ink);
+}
+
+/* ===== core/20-controls.css ===== */
+/* =====================================================================
+   CONTROLS: buttons, fields, toggles, tabs, spinner
+   Jellyfin 12 mixes MUI components with the older emby-* ones,
+   so both families get the same look.
+   ===================================================================== */
+.MuiButton-root {
+    border-radius: var(--hf-radius-btn);
+    font-weight: 600;
+    text-transform: none;
+    letter-spacing: 0;
+}
+
+.MuiButton-containedPrimary,
+.button-submit {
+    background: var(--hf-accent) !important;
+    color: var(--hf-accent-ink) !important;
+    box-shadow: none !important;
+}
+
+@media (hover: hover) {
+    .MuiButton-containedPrimary:hover,
+    .button-submit:hover {
+        background: var(--hf-btn-hover) !important;
+    }
+}
+
+.raised,
+.fab,
+a[data-role="button"] {
+    background: var(--hf-raised);
+    color: var(--hf-text);
+    border-radius: var(--hf-radius-btn);
+    box-shadow: none;
+}
+
+@media (hover: hover) {
+    .raised:hover,
+    .fab:hover {
+        background: var(--hf-hover-strong);
+    }
+}
+
+.button-flat:hover,
+.paper-icon-button-light:hover {
+    color: var(--hf-text);
+}
+
+.button-accent-flat,
+.button-link {
+    color: var(--hf-accent-hover) !important;
+}
+
+/* Fields */
+.MuiFilledInput-root,
+.emby-input,
+.emby-textarea,
+.emby-select-withcolor {
+    background-color: var(--hf-field) !important;
+    border: 1px solid var(--hf-line) !important;
+    border-radius: var(--hf-radius-sm) !important;
+    color: var(--hf-text) !important;
+}
+
+.MuiFilledInput-root::before,
+.MuiFilledInput-root::after {
+    display: none;
+}
+
+.emby-input:focus,
+.emby-textarea:focus,
+.emby-select-withcolor:focus,
+.MuiFilledInput-root.Mui-focused {
+    border-color: var(--hf-accent) !important;
+    box-shadow: 0 0 0 3px var(--hf-accent-soft);
+}
+
+.emby-select-withcolor > option {
+    background: var(--hf-surface);
+    color: var(--hf-text);
+}
+
+.inputLabel,
+.selectLabel,
+.textareaLabel,
+.MuiFormLabel-root {
+    color: var(--hf-text-2) !important;
+}
+
+.inputLabelFocused,
+.selectLabelFocused,
+.textareaLabelFocused,
+.MuiFormLabel-root.Mui-focused {
+    color: var(--hf-accent-hover) !important;
+}
+
+/* Checkboxes, switches, radios */
+.emby-checkbox:checked + span + .checkboxOutline {
+    background-color: var(--hf-accent);
+    border-color: var(--hf-accent);
+}
+
+.emby-checkbox:checked + span + .checkboxOutline > .checkboxIcon-checked {
+    color: var(--hf-accent-ink) !important;
+}
+
+.mdl-switch__input:checked + .mdl-switch__label + .mdl-switch__trackContainer > .mdl-switch__thumb {
+    background: var(--hf-accent);
+}
+
+.mdl-switch__input:checked + .mdl-switch__label + .mdl-switch__trackContainer > .mdl-switch__track {
+    background: var(--hf-accent-soft);
+}
+
+.mdl-radio__inner-circle,
+.mdl-radio.show-focus .mdl-radio__button:focus + .mdl-radio__circles .mdl-radio__outer-circle,
+.mdl-radio.show-focus .mdl-radio__button:focus + .mdl-radio__circles .mdl-radio__inner-circle {
+    color: var(--hf-accent);
+}
+
+.MuiSwitch-switchBase.Mui-checked {
+    color: var(--hf-accent) !important;
+}
+
+.MuiSwitch-switchBase.Mui-checked + .MuiSwitch-track {
+    background-color: var(--hf-accent) !important;
+}
+
+/* Spinner */
+.mdl-spinner__layer-1,
+.mdl-spinner__layer-2,
+.mdl-spinner__layer-3,
+.mdl-spinner__layer-4 {
+    border-color: var(--hf-accent);
+}
+
+/* Tabs (Movies / Suggestions / Genres …) */
+.emby-tab-button {
+    color: var(--hf-text-2);
+    transition: color 0.15s ease;
+}
+
+.emby-tab-button:hover {
+    color: var(--hf-text);
+}
+
+.emby-tab-button-active,
+.emby-tab-button-active.show-focus:focus {
+    color: var(--hf-text);
+}
+
+.emby-tabs-slider .emby-tab-button-active,
+.MuiTabs-indicator {
+    box-shadow: inset 0 -2px 0 var(--hf-accent);
+}
+
+.MuiTabs-indicator {
+    background: var(--hf-accent);
+}
+
+.MuiTab-root.Mui-selected {
+    color: var(--hf-text) !important;
+}
+
+/* Alphabet picker */
+.alphaPickerButton {
+    color: var(--hf-text-3);
+}
+
+.alphaPickerButton-selected {
+    color: var(--hf-accent-hover);
+    background: transparent;
+}
+
+/* Chips */
+.MuiChip-root {
+    border-radius: var(--hf-radius-sm);
+}
+
+/* Tooltips */
+.MuiTooltip-tooltip {
+    background: var(--hf-raised) !important;
+    color: var(--hf-text) !important;
+    border: 1px solid var(--hf-line);
+    border-radius: var(--hf-radius-sm) !important;
+    font-family: var(--hf-font-ui) !important;
+}
+
+/* ===== core/30-appbar-drawer.css ===== */
+/* =====================================================================
+   APP BAR, LIBRARY NAVIGATION, DRAWER, MENUS, DIALOGS
+   ===================================================================== */
+
+/* Logo: hides the Jellyfin icon inside its own box (object-position)
+   and paints the HolyFin mark there, tinted by --hf-logo-fill. */
+img[src*="icon-transparent"] {
+    object-position: -99999px 99999px;
+    background: var(--hf-logo-fill);
+    -webkit-mask: var(--hf-logo-mask) center / contain no-repeat;
+    mask: var(--hf-logo-mask) center / contain no-repeat;
+}
+
+.pageTitleWithDefaultLogo {
+    background-image: var(--hf-logo-wordmark) !important;
+}
+
+/* App bar (not the transparent one over the video player) */
+.MuiAppBar-root:not(.MuiAppBar-colorTransparent) {
+    background-color: var(--hf-appbar-bg) !important;
+    background-image: none !important;
+    -webkit-backdrop-filter: var(--hf-appbar-blur);
+    backdrop-filter: var(--hf-appbar-blur);
+    border-bottom: 1px solid var(--hf-appbar-line);
+    box-shadow: none !important;
+    color: var(--hf-text) !important;
+}
+
+/* Library links: one line, never squeezed */
+.MuiAppBar-root .MuiButton-text:not(:has(img)):not(:has(.MuiTypography-root)) {
+    flex-shrink: 0;
+    min-width: 0;
+    white-space: nowrap;
+    margin: 0 0.1em;
+    padding: var(--hf-nav-padding);
+    border-radius: var(--hf-nav-radius);
+    font-family: var(--hf-nav-font) !important;
+    font-size: var(--hf-nav-size);
+    font-weight: var(--hf-nav-weight);
+    letter-spacing: var(--hf-nav-tracking);
+    text-transform: var(--hf-nav-case);
+    line-height: 1.4;
+    color: var(--hf-text-2);
+    transition: background-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.MuiAppBar-root .MuiButton-text:not(:has(img)):not(:has(.MuiTypography-root)) .MuiButton-startIcon {
+    display: var(--hf-nav-icons);
+    margin-left: 0;
+    margin-right: 0.45em;
+}
+
+.MuiAppBar-root .MuiButton-text:not(:has(img)):not(:has(.MuiTypography-root)) .MuiButton-startIcon > * {
+    font-size: 1.1rem;
+}
+
+@media (max-width: 1700px) {
+    .MuiAppBar-root .MuiButton-text:not(:has(img)):not(:has(.MuiTypography-root)) .MuiButton-startIcon {
+        display: none;
+    }
+}
+
+@media (hover: hover) {
+    .MuiAppBar-root .MuiButton-text:not(:has(img)):not(:has(.MuiTypography-root)):hover {
+        color: var(--hf-text);
+        background-color: var(--hf-nav-hover-bg);
+    }
+}
+
+/* Active library */
+.MuiAppBar-root .MuiButton-textPrimary {
+    color: var(--hf-nav-active-fg) !important;
+    background-color: var(--hf-nav-active-bg) !important;
+    box-shadow: var(--hf-nav-active-shadow);
+}
+
+/* Library title in the app bar ("Movies" + count) */
+.MuiAppBar-root .MuiButton-text:has(.MuiTypography-root) {
+    color: var(--hf-text);
+    text-transform: none;
+}
+
+.MuiAppBar-root .MuiTypography-h2 {
+    font-family: var(--hf-font-display) !important;
+    font-weight: var(--hf-title-weight);
+    letter-spacing: var(--hf-title-tracking);
+}
+
+/* Server button (logo + name) */
+.MuiAppBar-root .MuiButton-text:has(img) {
+    color: var(--hf-text);
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    text-transform: none;
+}
+
+.MuiAppBar-root .MuiButton-text:has(img) img {
+    max-height: 22px;
+    max-width: 22px;
+}
+
+.MuiAppBar-root .MuiIconButton-root {
+    color: var(--hf-text-2);
+}
+
+@media (hover: hover) {
+    .MuiAppBar-root .MuiIconButton-root:hover {
+        color: var(--hf-text);
+        background-color: var(--hf-hover);
+    }
+}
+
+/* Legacy / TV header */
+.skinHeader {
+    color: var(--hf-text);
+}
+
+.skinHeader-withBackground:not(.osdHeader),
+.skinHeader.semiTransparent:not(.osdHeader) {
+    background-color: var(--hf-appbar-bg) !important;
+    -webkit-backdrop-filter: var(--hf-appbar-blur);
+    backdrop-filter: var(--hf-appbar-blur);
+}
+
+/* Drawer */
+.MuiDrawer-paper {
+    background-color: var(--hf-drawer-bg) !important;
+    background-image: none !important;
+    -webkit-backdrop-filter: var(--hf-panel-blur);
+    backdrop-filter: var(--hf-panel-blur);
+    border-right: 1px solid var(--hf-line) !important;
+}
+
+.MuiDrawer-paper .MuiListItemButton-root {
+    border-radius: var(--hf-radius-sm);
+    margin: 0.1em 0.5em;
+}
+
+.MuiDrawer-paper .MuiListItemButton-root.Mui-selected {
+    background-color: var(--hf-accent-soft);
+    box-shadow: inset 2px 0 0 var(--hf-accent);
+}
+
+.MuiDrawer-paper .MuiListItemButton-root.Mui-selected .MuiListItemIcon-root,
+.MuiDrawer-paper .MuiListItemButton-root.Mui-selected .MuiListItemText-primary {
+    color: var(--hf-text);
+}
+
+.MuiDrawer-paper .MuiListSubheader-root {
+    background: transparent;
+    color: var(--hf-text-3);
+    font-family: var(--hf-font-mono) !important;
+    font-size: 0.72rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+}
+
+.MuiDrawer-paper .MuiDivider-root {
+    border-color: var(--hf-line);
+}
+
+/* Menus, popovers, dialogs */
+.MuiMenu-paper,
+.MuiPopover-paper,
+.MuiDialog-paper,
+.actionSheet,
+.dialog:not(.dialog-fullscreen):not(.dialog-fullscreen-lowres) {
+    background-color: var(--hf-overlay) !important;
+    background-image: none !important;
+    -webkit-backdrop-filter: var(--hf-panel-blur);
+    backdrop-filter: var(--hf-panel-blur);
+    border: 1px solid var(--hf-line);
+    border-radius: var(--hf-radius) !important;
+    box-shadow: var(--hf-shadow) !important;
+}
+
+.MuiMenu-paper,
+.MuiPopover-paper {
+    margin-top: 0.35em;
+}
+
+.MuiMenuItem-root,
+.actionSheetMenuItem {
+    border-radius: var(--hf-radius-sm);
+    margin: 0 0.35em;
+}
+
+@media (hover: hover) {
+    .actionSheetMenuItem:hover,
+    .MuiMenuItem-root:hover {
+        background-color: var(--hf-hover) !important;
+    }
+}
+
+.MuiMenuItem-root.Mui-selected {
+    background-color: var(--hf-accent-soft) !important;
+}
+
+.formDialogHeader:not(.formDialogHeader-clear),
+.formDialogFooter:not(.formDialogFooter-clear) {
+    background-color: transparent;
+    border-color: var(--hf-line);
+}
+
+.dialogBackdropOpened {
+    background-color: rgb(0 0 0 / 0.6);
+}
+
+.toast {
+    background: var(--hf-raised);
+    color: var(--hf-text);
+    border: 1px solid var(--hf-line);
+    border-radius: var(--hf-radius-sm);
+    box-shadow: var(--hf-shadow);
+}
+
+/* Search */
+.searchFields .emby-input,
+.MuiAppBar-root .MuiInputBase-root {
+    border-radius: var(--hf-radius-btn) !important;
+}
+
+/* ===== core/40-cards.css ===== */
+/* =====================================================================
+   CARDS, LISTS, INDICATORS, PROGRESS
+   ===================================================================== */
+
+/* Jellyfin gives cards "contain: paint", which clips rings and shadows */
+.card:not(.show-animation) {
+    contain: layout style;
+}
+
+.cardBox:not(.visualCardBox) .cardPadder,
+.visualCardBox,
+.paperList {
+    background-color: var(--hf-surface);
+}
+
+.visualCardBox,
+.paperList {
+    border: 1px solid var(--hf-line);
+    border-radius: var(--hf-radius-card);
+}
+
+.cardScalable,
+.cardImageContainer,
+.cardContent {
+    border-radius: var(--hf-radius-card);
+}
+
+.cardScalable {
+    transition: box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.cardImageContainer {
+    transition: filter 0.2s ease;
+}
+
+/* Hover: ring instead of zoom */
+@media (hover: hover) and (pointer: fine) {
+    .card:hover .cardScalable {
+        box-shadow: var(--hf-card-hover-shadow);
+    }
+
+    .card:hover .cardImageContainer {
+        filter: var(--hf-card-hover-filter);
+    }
+}
+
+/* TV / keyboard focus */
+.card.show-focus:focus .cardScalable,
+.card.show-focus:focus .cardBox.visualCardBox,
+.card:focus-visible .cardScalable {
+    box-shadow: 0 0 0 3px var(--hf-accent) !important;
+}
+
+.cardOverlayContainer {
+    background: linear-gradient(180deg, transparent 40%, rgb(0 0 0 / 0.7) 100%);
+    border-radius: var(--hf-radius-card);
+}
+
+.cardOverlayButton {
+    color: var(--hf-text);
+}
+
+.cardText {
+    color: var(--hf-text);
+}
+
+.cardText-secondary {
+    color: var(--hf-text-2);
+}
+
+/* Counters on posters */
+.playedIndicator,
+.countIndicator,
+.fullSyncIndicator,
+.mediaSourceIndicator {
+    background: var(--hf-badge-bg) !important;
+    color: var(--hf-badge-fg) !important;
+    box-shadow: 0 2px 8px rgb(0 0 0 / 0.45);
+}
+
+/* Progress bars (legacy cards, MUI cards, OSD icon) */
+.itemProgressBar {
+    background: rgb(255 255 255 / 0.18);
+    height: var(--hf-progress-height);
+    border-radius: var(--hf-radius-pill);
+    overflow: hidden;
+}
+
+.itemProgressBarForeground {
+    background: var(--hf-progress) !important;
+}
+
+/* Jellyfin hard-codes #00a4dc on the MUI progress bar */
+.MuiLinearProgress-root {
+    background-color: rgb(255 255 255 / 0.18) !important;
+}
+
+.MuiLinearProgress-root .MuiLinearProgress-bar {
+    background: var(--hf-progress) !important;
+}
+
+.iconOsdProgressInner {
+    background: var(--hf-accent);
+}
+
+/* Cards without an image */
+.defaultCardBackground1 { background-color: var(--hf-card-bg-1); }
+.defaultCardBackground2 { background-color: var(--hf-card-bg-2); }
+.defaultCardBackground3 { background-color: var(--hf-card-bg-3); }
+.defaultCardBackground4 { background-color: var(--hf-card-bg-4); }
+.defaultCardBackground5 { background-color: var(--hf-card-bg-5); }
+
+.cardImageIcon {
+    color: var(--hf-text-3);
+}
+
+/* Lists */
+.listItem {
+    border-radius: var(--hf-radius-sm);
+}
+
+.listItemImage,
+.listItem-largeImage .listItemImage {
+    border-radius: var(--hf-radius-sm);
+}
+
+.listItemIcon:not(.listItemIcon-transparent) {
+    background-color: var(--hf-accent);
+    color: var(--hf-accent-ink);
+}
+
+@media (hover: hover) {
+    .listItemImageButton:hover {
+        color: var(--hf-accent-hover);
+    }
+}
+
+/* Library page: first row was clipped by the sticky toolbar on hover */
+:root:has(.MuiAppBar-root) .libraryPage .itemsContainer.vertical-wrap {
+    padding-top: 0.35em;
+}
+
+/* ===== core/50-details.css ===== */
+/* =====================================================================
+   ITEM DETAIL PAGE
+   ===================================================================== */
+
+/* Backdrop: vignette + optional grain, always behind the content */
+.backdropContainer::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 2;
+    pointer-events: none;
+    background: var(--hf-backdrop-veil);
+}
+
+.backdropContainer::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 3;
+    pointer-events: none;
+    background-image: var(--hf-grain);
+    background-size: 160px 160px;
+    opacity: var(--hf-grain-opacity);
+}
+
+/* Never darken the video: some clients (Jellyfin Media Player, Android)
+   draw the video behind a transparent page */
+html.transparentDocument .backdropContainer::after,
+html.transparentDocument .backdropContainer::before {
+    display: none;
+}
+
+.itemBackdrop {
+    position: relative;
+}
+
+.layout-mobile .itemBackdrop::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    background: linear-gradient(180deg, transparent 40%, var(--hf-ink) 100%);
+}
+
+.itemBackdropProgressBar {
+    z-index: 1;
+}
+
+.detailRibbon {
+    background: var(--hf-ribbon-bg) !important;
+    -webkit-backdrop-filter: var(--hf-panel-blur);
+    backdrop-filter: var(--hf-panel-blur);
+}
+
+/* Title */
+.nameContainer .itemName.parentNameLast {
+    font-family: var(--hf-font-display);
+    font-weight: var(--hf-detail-title-weight);
+    font-size: var(--hf-detail-title-size);
+    letter-spacing: var(--hf-title-tracking);
+    line-height: 1.05;
+    color: var(--hf-text);
+}
+
+.nameContainer .itemName.subtitle,
+.nameContainer .itemName.originalTitle {
+    color: var(--hf-text-2);
+    font-family: var(--hf-font-ui);
+}
+
+/* Metadata line (year, runtime, rating …) */
+.itemMiscInfo {
+    font-family: var(--hf-meta-font);
+    font-variant-numeric: tabular-nums;
+    letter-spacing: var(--hf-meta-tracking);
+}
+
+.mediaInfoText {
+    background: var(--hf-chip-bg);
+    color: var(--hf-text);
+    border: 1px solid var(--hf-chip-line);
+    border-radius: var(--hf-radius-sm);
+}
+
+.mediaInfoOfficialRating {
+    background: transparent;
+    color: var(--hf-text);
+    border: 1px solid var(--hf-line-strong);
+    border-radius: var(--hf-radius-sm);
+    padding: 0.05em 0.45em;
+}
+
+.starRatingContainer .material-icons,
+.mediaInfoCriticRatingFresh {
+    color: var(--hf-star);
+}
+
+/* Poster */
+.detailImageContainer .card .cardScalable,
+.itemDetailImage {
+    border-radius: var(--hf-radius-card) !important;
+    box-shadow: var(--hf-shadow);
+}
+
+/* Action buttons */
+.mainDetailButtons .detailButton {
+    background: var(--hf-detail-btn-bg);
+    border: 1px solid var(--hf-line);
+    border-radius: var(--hf-detail-btn-radius) !important;
+    margin: 0 0.25em !important;
+    color: var(--hf-text);
+    transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+@media (hover: hover) {
+    .mainDetailButtons .detailButton:hover {
+        background: var(--hf-hover-strong);
+        border-color: var(--hf-line-strong);
+    }
+}
+
+/* Main play / resume button */
+.mainDetailButtons .btnPlay {
+    background: var(--hf-play-bg) !important;
+    color: var(--hf-accent-ink) !important;
+    border-color: transparent !important;
+    box-shadow: var(--hf-play-shadow);
+}
+
+@media (hover: hover) {
+    .mainDetailButtons .btnPlay:hover {
+        background: var(--hf-play-bg-hover) !important;
+    }
+}
+
+.mainDetailButtons .btnUserRating.ratingbutton-withrating,
+.mainDetailButtons .btnUserRating .ratingbutton-icon-withrating {
+    color: var(--hf-signal) !important;
+}
+
+/* Overview, details group (genres, director …) */
+.itemOverview {
+    line-height: 1.6;
+    max-width: 72ch;
+}
+
+.itemDetailsGroup .label {
+    color: var(--hf-text-3);
+}
+
+.itemDetailsGroup .content a,
+.itemExternalLinks a {
+    color: var(--hf-text);
+    text-decoration: none;
+    border-bottom: 1px solid var(--hf-line-strong);
+}
+
+@media (hover: hover) {
+    .itemDetailsGroup .content a:hover,
+    .itemExternalLinks a:hover {
+        border-bottom-color: var(--hf-accent);
+    }
+}
+
+/* Seasons / episodes / cast */
+.detailSection .sectionTitle,
+.verticalSection-extrabottompadding .sectionTitle {
+    font-size: var(--hf-detail-section-size);
+}
+
+.personCard .cardScalable,
+.personCard .cardImageContainer {
+    border-radius: var(--hf-radius-person);
+}
+
+/* ===== core/51-login.css ===== */
+/* =====================================================================
+   LOGIN
+   ===================================================================== */
+#loginPage {
+    background-color: var(--hf-ink);
+}
+
+/* Wordmark above the form */
+#loginPage > .padded-left::before {
+    content: "";
+    display: block;
+    width: min(320px, 70vw);
+    aspect-ratio: var(--hf-wordmark-ratio);
+    margin: 0 auto 2.2em;
+    background: var(--hf-logo-wordmark) center / contain no-repeat;
+}
+
+#loginPage .sectionTitle,
+#loginPage .visualLoginForm > h1 {
+    font-family: var(--hf-font-display);
+    font-style: var(--hf-login-title-style);
+    font-weight: var(--hf-title-weight);
+    font-size: var(--hf-login-title-size);
+    color: var(--hf-text);
+}
+
+#loginPage .manualLoginForm,
+#loginPage .readOnlyContent {
+    max-width: 24em !important;
+}
+
+#loginPage .loginDisclaimer {
+    color: var(--hf-text-3);
+}
+
+#loginPage .button-submit {
+    border-radius: var(--hf-radius-btn);
+    font-weight: 600;
+}
+
+#loginPage .raised.cancel {
+    background: transparent;
+    border: 1px solid var(--hf-line);
+    color: var(--hf-text-2);
+}
+
+/* ===== core/60-player.css ===== */
+/* =====================================================================
+   VIDEO PLAYER (OSD), SEEK BAR, SKIP BUTTON, NOW-PLAYING BAR
+   ===================================================================== */
+.videoOsdBottom {
+    background: linear-gradient(0deg, rgb(0 0 0 / 0.88) 0%, rgb(0 0 0 / 0.5) 55%, transparent 100%) !important;
+}
+
+.osdTimeText,
+.osdPositionText,
+.osdDurationText,
+.endsAtText,
+.osdMediaStatus {
+    font-family: var(--hf-font-mono) !important;
+    font-variant-numeric: tabular-nums;
+    color: var(--hf-text-2);
+}
+
+.osdTitle,
+.videoOsdBottom .osdTitle {
+    font-family: var(--hf-font-display);
+    color: var(--hf-text);
+}
+
+/* Seek bar */
+.mdl-slider-background-flex {
+    background: rgb(255 255 255 / 0.2);
+    border-radius: var(--hf-radius-pill);
+    height: var(--hf-slider-height);
+}
+
+.mdl-slider-background-lower {
+    background: var(--hf-progress) !important;
+}
+
+.mdl-slider-background-upper {
+    background: rgb(255 255 255 / 0.32);
+}
+
+.mdl-slider::-webkit-slider-thumb {
+    background: var(--hf-slider-thumb);
+    box-shadow: 0 0 0 4px var(--hf-accent-soft);
+}
+
+.mdl-slider::-moz-range-thumb {
+    background: var(--hf-slider-thumb);
+    box-shadow: 0 0 0 4px var(--hf-accent-soft);
+}
+
+.sliderBubble {
+    background: var(--hf-overlay);
+    color: var(--hf-text);
+    border: 1px solid var(--hf-line);
+    border-radius: var(--hf-radius-sm);
+    font-family: var(--hf-font-mono);
+}
+
+.sliderMarker.watched {
+    background-color: var(--hf-accent);
+}
+
+.sliderMarker.unwatched {
+    background-color: rgb(255 255 255 / 0.4);
+}
+
+/* Chapter markers are hidden on desktop (shown on phones) */
+@media (min-width: 769px) {
+    .sliderMarkerContainer {
+        display: var(--hf-chapter-markers);
+    }
+}
+
+/* Skip intro / credits (media segments) */
+.skip-button {
+    background: var(--hf-skip-bg) !important;
+    color: var(--hf-skip-fg) !important;
+    border: 1px solid var(--hf-skip-line) !important;
+    border-radius: var(--hf-radius-btn) !important;
+    font-family: var(--hf-font-ui) !important;
+    font-weight: 600 !important;
+    -webkit-backdrop-filter: var(--hf-panel-blur);
+    backdrop-filter: var(--hf-panel-blur);
+    transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+@media (hover: hover) {
+    .skip-button:hover {
+        background: var(--hf-btn-hover) !important;
+        color: var(--hf-accent-ink) !important;
+    }
+}
+
+/* Keep the skip button out of the way of the trickplay preview */
+body:has(.videoOsdBottom .sliderBubble:not(.hide)) .skip-button-container {
+    opacity: 0;
+    pointer-events: none;
+}
+
+/* Now-playing bar (music) */
+.nowPlayingBar {
+    background: var(--hf-overlay) !important;
+    -webkit-backdrop-filter: var(--hf-panel-blur);
+    backdrop-filter: var(--hf-panel-blur);
+    border-top: 1px solid var(--hf-line);
+}
+
+.nowPlayingBarTop .mdl-slider-background-lower {
+    background: var(--hf-accent) !important;
+}
+
+/* ===== core/80-tv-motion.css ===== */
+/* =====================================================================
+   TV LAYOUT, PHONES, REDUCED MOTION
+   ===================================================================== */
+
+/* TV layout (legacy app on TVs): no blur, no grain, strong focus */
+html.layout-tv {
+    --hf-appbar-blur: none;
+    --hf-panel-blur: none;
+    --hf-grain-opacity: 0;
+}
+
+html.layout-tv .card.show-focus:focus .cardScalable,
+html.layout-tv .card.show-focus:focus .cardBox.visualCardBox {
+    box-shadow: 0 0 0 4px var(--hf-accent) !important;
+    transform: none !important;
+}
+
+html.layout-tv .emby-button.show-focus:focus,
+html.layout-tv .listItem.show-focus:focus {
+    background: var(--hf-accent) !important;
+    color: var(--hf-accent-ink) !important;
+    transform: none !important;
+}
+
+/* Phones */
+@media (max-width: 600px) {
+    :root {
+        --hf-detail-title-size: var(--hf-detail-title-size-mobile);
+    }
+
+    .sectionTitle {
+        font-size: var(--hf-title-size-mobile);
+    }
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+/* ===== core/95-plugins.css ===== */
+/* =====================================================================
+   PLUGINS: Jellyfin Enhanced, Seerr, Media Bar Enhanced, HoverTrailer
+   Class names come from the plugin docs; marked ones were not
+   confirmed in the docs and only take effect if the class exists.
+   ===================================================================== */
+
+/* --- Jellyfin Enhanced: panel --- */
+#jellyfin-enhanced-panel {
+    background: var(--hf-overlay) !important;
+    color: var(--hf-text) !important;
+    border: 1px solid var(--hf-line) !important;
+    border-radius: var(--hf-radius) !important;
+    box-shadow: var(--hf-shadow) !important;
+    -webkit-backdrop-filter: var(--hf-panel-blur) !important;
+    backdrop-filter: var(--hf-panel-blur) !important;
+    font-family: var(--hf-font-ui) !important;
+}
+
+#jellyfin-enhanced-panel > .panel-header,
+#jellyfin-enhanced-panel .panel-footer,
+#jellyfin-enhanced-panel .je-panel-nav {
+    background: transparent !important;
+    border-color: var(--hf-line) !important;
+}
+
+#jellyfin-enhanced-panel .tab-button {
+    color: var(--hf-text-2) !important;
+    border-radius: var(--hf-radius-sm) !important;
+}
+
+#jellyfin-enhanced-panel .tab-button.active {
+    color: var(--hf-accent-ink) !important;
+    background: var(--hf-accent) !important;
+}
+
+#jellyfin-enhanced-panel .je-panel-search {
+    background: var(--hf-field) !important;
+    border: 1px solid var(--hf-line) !important;
+    border-radius: var(--hf-radius-sm) !important;
+    color: var(--hf-text) !important;
+}
+
+.jellyfin-enhanced-toast {
+    background: var(--hf-raised) !important;
+    color: var(--hf-text) !important;
+    border: 1px solid var(--hf-line) !important;
+    border-radius: var(--hf-radius-sm) !important;
+}
+
+/* --- Jellyfin Enhanced: tags on posters --- */
+.quality-overlay-container .quality-overlay-label,
+.genre-overlay-container .genre-text,
+.logo-overlay-container .je-logo-chip {
+    background: var(--hf-tag-bg) !important;
+    color: var(--hf-tag-fg) !important;
+    border: 1px solid var(--hf-tag-line) !important;
+    border-radius: var(--hf-radius-tag) !important;
+    font-family: var(--hf-font-mono) !important;
+    letter-spacing: 0.04em;
+    box-shadow: none !important;
+}
+
+.quality-overlay-container .quality-overlay-label[data-quality="4K"],
+.quality-overlay-container .quality-overlay-label[data-quality="HDR"],
+.quality-overlay-container .quality-overlay-label[data-quality="Dolby Vision"] {
+    background: var(--hf-accent) !important;
+    color: var(--hf-accent-ink) !important;
+    border-color: transparent !important;
+}
+
+/* --- Jellyfin Enhanced: pause screen --- */
+#pause-screen-overlay {
+    --pause-screen-blur: var(--hf-pause-blur);
+    font-family: var(--hf-font-ui);
+}
+
+#pause-screen-overlay #pause-screen-plot {
+    color: var(--hf-text-2);
+}
+
+/* --- Seerr (via Jellyfin Enhanced) --- */
+.jellyseerr-issue-textarea,
+.jellyseerr-radio-option {
+    background: var(--hf-field) !important;
+    border: 1px solid var(--hf-line) !important;
+    border-radius: var(--hf-radius-sm) !important;
+    color: var(--hf-text) !important;
+}
+
+/* not confirmed in the docs */
+.jellyseerr-section .sectionTitle {
+    font-family: var(--hf-font-display);
+}
+
+.jellyseerr-button-request {
+    background: transparent !important;
+    color: var(--hf-text) !important;
+    border: 1px solid var(--hf-accent) !important;
+    border-radius: var(--hf-radius-btn) !important;
+}
+
+.jellyseerr-button-available {
+    background: var(--hf-accent) !important;
+    color: var(--hf-accent-ink) !important;
+    border-radius: var(--hf-radius-btn) !important;
+}
+
+.jellyseerr-button-pending,
+.jellyseerr-button-processing,
+.jellyseerr-button-partially-available {
+    background: var(--hf-raised) !important;
+    color: var(--hf-text-2) !important;
+    border-radius: var(--hf-radius-btn) !important;
+}
+
+.jellyseerr-button-error,
+.jellyseerr-button-offline {
+    background: transparent !important;
+    color: var(--hf-text) !important;
+    border: 1px solid var(--hf-signal) !important;
+    border-radius: var(--hf-radius-btn) !important;
+}
+
+/* --- Media Bar Enhanced --- */
+#slides-container .backdrop-overlay,
+#slides-container .gradient-overlay {
+    background: var(--hf-hero-veil) !important;
+}
+
+#slides-container .play-button {
+    background: var(--hf-play-bg) !important;
+    color: var(--hf-accent-ink) !important;
+    border-radius: var(--hf-radius-btn) !important;
+    border: none !important;
+    font-family: var(--hf-font-ui) !important;
+    font-weight: 600 !important;
+}
+
+#slides-container .trailer-button,
+#slides-container .pause-button,
+#slides-container .detail-button,
+#slides-container .favorite-button {
+    background: var(--hf-detail-btn-bg) !important;
+    color: var(--hf-text) !important;
+    border: 1px solid var(--hf-line) !important;
+}
+
+#slides-container .dots-container .dot {
+    background: rgb(255 255 255 / 0.3) !important;
+    border-radius: var(--hf-radius-pill) !important;
+}
+
+#slides-container .dots-container .dot.active {
+    background: var(--hf-accent) !important;
+}
+
+#slides-container .info-container,
+#slides-container .plot-container {
+    font-family: var(--hf-font-ui) !important;
+    color: var(--hf-text) !important;
+}
+
+/* ===== vesper rules ===== */
+
+/* App bar: transparent at the top, ink + hairline once you scroll.
+   The animation drives the colour tokens, so it also works with the
+   !important background that the core sets on the app bar. */
+@property --hf-appbar-bg {
+    syntax: "<color>";
+    inherits: true;
+    initial-value: transparent;
+}
+
+@property --hf-appbar-line {
+    syntax: "<color>";
+    inherits: true;
+    initial-value: transparent;
+}
+
+@supports (animation-timeline: scroll()) {
+    html:not([data-theme="blueradiance"]):not([data-theme="wmc"]) .MuiAppBar-root:not(.MuiAppBar-colorTransparent) {
+        animation: hf-vesper-appbar 1ms linear both;
+        animation-timeline: scroll(root block);
+        animation-range: 0 140px;
+    }
+}
+
+@supports not (animation-timeline: scroll()) {
+    html:not([data-theme="blueradiance"]):not([data-theme="wmc"]) .MuiAppBar-root:not(.MuiAppBar-colorTransparent) {
+        --hf-appbar-bg: rgb(7 8 10 / 0.97);
+        --hf-appbar-line: rgb(237 230 216 / 0.10);
+    }
+}
+
+@keyframes hf-vesper-appbar {
+    from {
+        --hf-appbar-bg: rgb(7 8 10 / 0);
+        --hf-appbar-line: rgb(237 230 216 / 0);
+    }
+
+    to {
+        --hf-appbar-bg: rgb(7 8 10 / 0.97);
+        --hf-appbar-line: rgb(237 230 216 / 0.10);
+    }
+}
+
+/* Section titles: serif, with a roman-numeral kicker */
+html:not([data-theme="blueradiance"]):not([data-theme="wmc"]) .homeSectionsContainer {
+    counter-reset: hf-section;
+}
+
+html:not([data-theme="blueradiance"]):not([data-theme="wmc"]) .homeSectionsContainer .verticalSection {
+    counter-increment: hf-section;
+}
+
+html:not([data-theme="blueradiance"]):not([data-theme="wmc"]) .sectionTitle-cards,
+html:not([data-theme="blueradiance"]):not([data-theme="wmc"]) .homeSectionsContainer .sectionTitle {
+    font-size: 1.95rem;
+    line-height: 1.15;
+}
+
+html:not([data-theme="blueradiance"]):not([data-theme="wmc"]) .homeSectionsContainer .sectionTitle::before {
+    content: counter(hf-section, upper-roman);
+    display: block;
+    text-align: start;
+    margin: 0 0 0.45em 0.1em;
+    font-family: var(--hf-font-mono);
+    font-size: 0.66rem;
+    font-weight: 500;
+    line-height: 1;
+    letter-spacing: 0.34em;
+    color: var(--hf-accent);
+    opacity: 0.75;
+}
+
+/* Arrow next to section titles */
+html:not([data-theme="blueradiance"]):not([data-theme="wmc"]) .sectionTitleTextButton .material-icons {
+    color: var(--hf-text-3);
+}
+
+/* Card text */
+html:not([data-theme="blueradiance"]):not([data-theme="wmc"]) .cardText-first {
+    font-weight: 500;
+    letter-spacing: 0.005em;
+}
+
+html:not([data-theme="blueradiance"]):not([data-theme="wmc"]) .cardText-secondary {
+    font-family: var(--hf-font-mono);
+    font-size: 0.78em;
+    letter-spacing: 0.02em;
+}
+
+/* Detail page: quiet mono metadata line */
+html:not([data-theme="blueradiance"]):not([data-theme="wmc"]) .itemMiscInfo .mediaInfoItem {
+    margin-right: 1.1em;
+}
+
+html:not([data-theme="blueradiance"]):not([data-theme="wmc"]) .detailPagePrimaryContainer .itemOverview {
+    font-size: 1.02rem;
+    color: var(--hf-text-2);
+}
+
+html:not([data-theme="blueradiance"]):not([data-theme="wmc"]) .mainDetailButtons .detailButton:not(.btnPlay) {
+    width: 2.9em;
+    height: 2.9em;
+    padding: 0 !important;
+}
+
+html:not([data-theme="blueradiance"]):not([data-theme="wmc"]) .mainDetailButtons .btnPlay {
+    border-radius: 999px !important;
+    padding: 0.7em 1.5em !important;
+}
+
+/* Player: thin line, mono time */
+html:not([data-theme="blueradiance"]):not([data-theme="wmc"]) .videoOsdBottom .osdTitle {
+    font-size: 1.6em;
+}
+
+/* Login: breathing light behind the wordmark */
+html:not([data-theme="blueradiance"]):not([data-theme="wmc"]) #loginPage > .padded-left::before {
+    filter: drop-shadow(0 0 24px rgb(242 227 198 / 0.18));
+    animation: hf-vesper-breathe 6s ease-in-out infinite alternate;
+}
+
+@keyframes hf-vesper-breathe {
+    from { opacity: 0.85; }
+    to { opacity: 1; }
+}
+
+/* ===== halo rules ===== */
+html[data-theme="blueradiance"] .sectionTitle-cards,
+html[data-theme="blueradiance"] .homeSectionsContainer .sectionTitle {
+    font-size: 1.45rem;
+}
+
+html[data-theme="blueradiance"] .emby-tab-button-active {
+    color: #bfdbfe;
+}
+
+html[data-theme="blueradiance"] .mainDetailButtons .btnPlay {
+    border-radius: 0.75rem !important;
+}
+
+/* ===== patina rules ===== */
+
+/* Numbered sections: "01 / Continue watching" */
+html[data-theme="wmc"] .homeSectionsContainer {
+    counter-reset: hf-section;
+}
+
+html[data-theme="wmc"] .homeSectionsContainer .verticalSection {
+    counter-increment: hf-section;
+}
+
+html[data-theme="wmc"] .sectionTitle-cards,
+html[data-theme="wmc"] .homeSectionsContainer .sectionTitle {
+    font-size: 1.05rem;
+    font-weight: 500;
+    letter-spacing: 0.01em;
+}
+
+html[data-theme="wmc"] .homeSectionsContainer .sectionTitle-cards::before,
+html[data-theme="wmc"] .homeSectionsContainer .sectionTitle::before {
+    content: counter(hf-section, decimal-leading-zero) " /";
+    margin-right: 0.6em;
+    font-family: var(--hf-font-mono);
+    font-weight: 500;
+    color: var(--hf-accent);
+}
+
+html[data-theme="wmc"] .homeSectionsContainer .sectionTitleContainer {
+    border-top: 1px solid var(--hf-line);
+    padding-top: 0.7em;
+    margin-right: 3.3%;
+}
+
+/* Card text in mono */
+html[data-theme="wmc"] .cardText-secondary {
+    font-family: var(--hf-font-mono);
+    font-size: 0.76em;
+}
+
+/* Detail page: details as an archive card */
+html[data-theme="wmc"] .itemDetailsGroup {
+    display: grid;
+    grid-template-columns: max-content 1fr;
+    column-gap: 2em;
+    row-gap: 0.5em;
+    margin-top: 1.5em;
+    padding: 1em 1.2em;
+    border: 1px solid var(--hf-line);
+    background: var(--hf-surface);
+}
+
+html[data-theme="wmc"] .itemDetailsGroup .detailsGroupItem {
+    display: contents;
+}
+
+html[data-theme="wmc"] .itemDetailsGroup .label {
+    font-family: var(--hf-font-mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--hf-text-3);
+    padding-top: 0.2em;
+}
+
+html[data-theme="wmc"] .itemDetailsGroup .content {
+    color: var(--hf-text);
+}
+
+html[data-theme="wmc"] .itemDetailsGroup .content a {
+    border-bottom: none;
+}
+
+html[data-theme="wmc"] .mainDetailButtons .detailButton {
+    border-color: var(--hf-line-strong);
+}
+
+html[data-theme="wmc"] .nameContainer .itemName.parentNameLast {
+    letter-spacing: -0.02em;
+}
+
+/* Thin mono labels for tabs */
+html[data-theme="wmc"] .emby-tab-button {
+    font-family: var(--hf-font-mono);
+    font-size: 0.8rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}

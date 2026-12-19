@@ -1,0 +1,105 @@
+/* =====================================================================
+   BASE: fonts, text, selection, scrollbars, focus
+   MUI compiles its font in, so the font is set per component.
+   ===================================================================== */
+html,
+body,
+button,
+input,
+select,
+textarea,
+.MuiTypography-root,
+.MuiButtonBase-root,
+.MuiInputBase-root,
+.MuiFormLabel-root,
+.MuiListItemText-primary,
+.MuiListItemText-secondary,
+.MuiTab-root,
+.MuiChip-label {
+    font-family: var(--hf-font-ui) !important;
+}
+
+html {
+    background-color: var(--hf-ink);
+    color: var(--hf-text-2);
+    font-optical-sizing: auto;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+::selection {
+    background: var(--hf-accent);
+    color: var(--hf-accent-ink);
+}
+
+* {
+    scrollbar-width: thin;
+    scrollbar-color: var(--hf-raised) transparent;
+}
+
+::-webkit-scrollbar {
+    width: 0.55em;
+    height: 0.55em;
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--hf-raised);
+    border-radius: var(--hf-radius-pill);
+}
+
+::-webkit-scrollbar-track,
+::-webkit-scrollbar-track-piece,
+::-webkit-scrollbar-corner {
+    background: transparent;
+}
+
+/* Headings */
+.sectionTitle,
+.itemName,
+.pageTitle,
+h1,
+h2,
+h3 {
+    color: var(--hf-text);
+}
+
+.sectionTitle {
+    font-family: var(--hf-font-display);
+    font-weight: var(--hf-title-weight);
+    letter-spacing: var(--hf-title-tracking);
+}
+
+.secondaryText,
+.cardText-secondary,
+.fieldDescription,
+.listItemBodyText.secondary,
+.itemMiscInfo,
+.itemOverview,
+.itemGenres,
+.itemExternalLinks {
+    color: var(--hf-text-2);
+}
+
+.fieldDescription {
+    color: var(--hf-text-3);
+}
+
+a {
+    color: var(--hf-accent-hover);
+}
+
+/* Keyboard focus: one consistent ring everywhere */
+:focus-visible {
+    outline: 2px solid var(--hf-accent);
+    outline-offset: 2px;
+}
+
+.MuiButtonBase-root.Mui-focusVisible {
+    outline: 2px solid var(--hf-accent);
+    outline-offset: 2px;
+}
+
+/* Page background */
+.backgroundContainer:not(.withBackdrop) {
+    background-color: var(--hf-ink);
+}

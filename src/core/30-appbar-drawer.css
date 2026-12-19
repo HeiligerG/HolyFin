@@ -1,0 +1,221 @@
+/* =====================================================================
+   APP BAR, LIBRARY NAVIGATION, DRAWER, MENUS, DIALOGS
+   ===================================================================== */
+
+/* Logo: hides the Jellyfin icon inside its own box (object-position)
+   and paints the HolyFin mark there, tinted by --hf-logo-fill. */
+img[src*="icon-transparent"] {
+    object-position: -99999px 99999px;
+    background: var(--hf-logo-fill);
+    -webkit-mask: var(--hf-logo-mask) center / contain no-repeat;
+    mask: var(--hf-logo-mask) center / contain no-repeat;
+}
+
+.pageTitleWithDefaultLogo {
+    background-image: var(--hf-logo-wordmark) !important;
+}
+
+/* App bar (not the transparent one over the video player) */
+.MuiAppBar-root:not(.MuiAppBar-colorTransparent) {
+    background-color: var(--hf-appbar-bg) !important;
+    background-image: none !important;
+    -webkit-backdrop-filter: var(--hf-appbar-blur);
+    backdrop-filter: var(--hf-appbar-blur);
+    border-bottom: 1px solid var(--hf-appbar-line);
+    box-shadow: none !important;
+    color: var(--hf-text) !important;
+}
+
+/* Library links: one line, never squeezed */
+.MuiAppBar-root .MuiButton-text:not(:has(img)):not(:has(.MuiTypography-root)) {
+    flex-shrink: 0;
+    min-width: 0;
+    white-space: nowrap;
+    margin: 0 0.1em;
+    padding: var(--hf-nav-padding);
+    border-radius: var(--hf-nav-radius);
+    font-family: var(--hf-nav-font) !important;
+    font-size: var(--hf-nav-size);
+    font-weight: var(--hf-nav-weight);
+    letter-spacing: var(--hf-nav-tracking);
+    text-transform: var(--hf-nav-case);
+    line-height: 1.4;
+    color: var(--hf-text-2);
+    transition: background-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.MuiAppBar-root .MuiButton-text:not(:has(img)):not(:has(.MuiTypography-root)) .MuiButton-startIcon {
+    display: var(--hf-nav-icons);
+    margin-left: 0;
+    margin-right: 0.45em;
+}
+
+.MuiAppBar-root .MuiButton-text:not(:has(img)):not(:has(.MuiTypography-root)) .MuiButton-startIcon > * {
+    font-size: 1.1rem;
+}
+
+@media (max-width: 1700px) {
+    .MuiAppBar-root .MuiButton-text:not(:has(img)):not(:has(.MuiTypography-root)) .MuiButton-startIcon {
+        display: none;
+    }
+}
+
+@media (hover: hover) {
+    .MuiAppBar-root .MuiButton-text:not(:has(img)):not(:has(.MuiTypography-root)):hover {
+        color: var(--hf-text);
+        background-color: var(--hf-nav-hover-bg);
+    }
+}
+
+/* Active library */
+.MuiAppBar-root .MuiButton-textPrimary {
+    color: var(--hf-nav-active-fg) !important;
+    background-color: var(--hf-nav-active-bg) !important;
+    box-shadow: var(--hf-nav-active-shadow);
+}
+
+/* Library title in the app bar ("Movies" + count) */
+.MuiAppBar-root .MuiButton-text:has(.MuiTypography-root) {
+    color: var(--hf-text);
+    text-transform: none;
+}
+
+.MuiAppBar-root .MuiTypography-h2 {
+    font-family: var(--hf-font-display) !important;
+    font-weight: var(--hf-title-weight);
+    letter-spacing: var(--hf-title-tracking);
+}
+
+/* Server button (logo + name) */
+.MuiAppBar-root .MuiButton-text:has(img) {
+    color: var(--hf-text);
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    text-transform: none;
+}
+
+.MuiAppBar-root .MuiButton-text:has(img) img {
+    max-height: 22px;
+    max-width: 22px;
+}
+
+.MuiAppBar-root .MuiIconButton-root {
+    color: var(--hf-text-2);
+}
+
+@media (hover: hover) {
+    .MuiAppBar-root .MuiIconButton-root:hover {
+        color: var(--hf-text);
+        background-color: var(--hf-hover);
+    }
+}
+
+/* Legacy / TV header */
+.skinHeader {
+    color: var(--hf-text);
+}
+
+.skinHeader-withBackground:not(.osdHeader),
+.skinHeader.semiTransparent:not(.osdHeader) {
+    background-color: var(--hf-appbar-bg) !important;
+    -webkit-backdrop-filter: var(--hf-appbar-blur);
+    backdrop-filter: var(--hf-appbar-blur);
+}
+
+/* Drawer */
+.MuiDrawer-paper {
+    background-color: var(--hf-drawer-bg) !important;
+    background-image: none !important;
+    -webkit-backdrop-filter: var(--hf-panel-blur);
+    backdrop-filter: var(--hf-panel-blur);
+    border-right: 1px solid var(--hf-line) !important;
+}
+
+.MuiDrawer-paper .MuiListItemButton-root {
+    border-radius: var(--hf-radius-sm);
+    margin: 0.1em 0.5em;
+}
+
+.MuiDrawer-paper .MuiListItemButton-root.Mui-selected {
+    background-color: var(--hf-accent-soft);
+    box-shadow: inset 2px 0 0 var(--hf-accent);
+}
+
+.MuiDrawer-paper .MuiListItemButton-root.Mui-selected .MuiListItemIcon-root,
+.MuiDrawer-paper .MuiListItemButton-root.Mui-selected .MuiListItemText-primary {
+    color: var(--hf-text);
+}
+
+.MuiDrawer-paper .MuiListSubheader-root {
+    background: transparent;
+    color: var(--hf-text-3);
+    font-family: var(--hf-font-mono) !important;
+    font-size: 0.72rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+}
+
+.MuiDrawer-paper .MuiDivider-root {
+    border-color: var(--hf-line);
+}
+
+/* Menus, popovers, dialogs */
+.MuiMenu-paper,
+.MuiPopover-paper,
+.MuiDialog-paper,
+.actionSheet,
+.dialog:not(.dialog-fullscreen):not(.dialog-fullscreen-lowres) {
+    background-color: var(--hf-overlay) !important;
+    background-image: none !important;
+    -webkit-backdrop-filter: var(--hf-panel-blur);
+    backdrop-filter: var(--hf-panel-blur);
+    border: 1px solid var(--hf-line);
+    border-radius: var(--hf-radius) !important;
+    box-shadow: var(--hf-shadow) !important;
+}
+
+.MuiMenu-paper,
+.MuiPopover-paper {
+    margin-top: 0.35em;
+}
+
+.MuiMenuItem-root,
+.actionSheetMenuItem {
+    border-radius: var(--hf-radius-sm);
+    margin: 0 0.35em;
+}
+
+@media (hover: hover) {
+    .actionSheetMenuItem:hover,
+    .MuiMenuItem-root:hover {
+        background-color: var(--hf-hover) !important;
+    }
+}
+
+.MuiMenuItem-root.Mui-selected {
+    background-color: var(--hf-accent-soft) !important;
+}
+
+.formDialogHeader:not(.formDialogHeader-clear),
+.formDialogFooter:not(.formDialogFooter-clear) {
+    background-color: transparent;
+    border-color: var(--hf-line);
+}
+
+.dialogBackdropOpened {
+    background-color: rgb(0 0 0 / 0.6);
+}
+
+.toast {
+    background: var(--hf-raised);
+    color: var(--hf-text);
+    border: 1px solid var(--hf-line);
+    border-radius: var(--hf-radius-sm);
+    box-shadow: var(--hf-shadow);
+}
+
+/* Search */
+.searchFields .emby-input,
+.MuiAppBar-root .MuiInputBase-root {
+    border-radius: var(--hf-radius-btn) !important;
+}

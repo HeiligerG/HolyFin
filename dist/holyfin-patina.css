@@ -1,0 +1,1548 @@
+/*! HolyFin v3.0.0 | Patina | Jellyfin 12 Modern layout
+ *  https://github.com/HeiligerG/HolyFin | MIT
+ *  Fonts: SIL Open Font License 1.1 (see assets/fonts)
+ */
+@font-face {
+    font-family: "IBM Plex Sans";
+    font-style: normal;
+    font-weight: 100 700;
+    font-display: swap;
+    src: url("../assets/fonts/ibm-plex-sans/ibm-plex-sans-latin-wght-normal.woff2") format("woff2");
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+    font-family: "IBM Plex Sans";
+    font-style: normal;
+    font-weight: 100 700;
+    font-display: swap;
+    src: url("../assets/fonts/ibm-plex-sans/ibm-plex-sans-latin-ext-wght-normal.woff2") format("woff2");
+    unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+    font-family: "IBM Plex Mono";
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url("../assets/fonts/ibm-plex-mono/ibm-plex-mono-latin-400-normal.woff2") format("woff2");
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+    font-family: "IBM Plex Mono";
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url("../assets/fonts/ibm-plex-mono/ibm-plex-mono-latin-ext-400-normal.woff2") format("woff2");
+    unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+    font-family: "IBM Plex Mono";
+    font-style: normal;
+    font-weight: 500;
+    font-display: swap;
+    src: url("../assets/fonts/ibm-plex-mono/ibm-plex-mono-latin-500-normal.woff2") format("woff2");
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+    font-family: "IBM Plex Mono";
+    font-style: normal;
+    font-weight: 500;
+    font-display: swap;
+    src: url("../assets/fonts/ibm-plex-mono/ibm-plex-mono-latin-ext-500-normal.woff2") format("woff2");
+    unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+
+
+/* ---------------------------------------------------------------- TOKENS */
+html[data-theme] {
+    /* Surfaces */
+    --hf-ink: #0c0e0e;
+    --hf-surface: #151918;
+    --hf-raised: #1d2221;
+    --hf-field: #121514;
+    --hf-overlay: #151918;
+    --hf-drawer-bg: #0f1211;
+    --hf-hover: rgb(230 236 234 / 0.05);
+    --hf-hover-strong: rgb(230 236 234 / 0.1);
+    --hf-line: rgb(230 236 234 / 0.09);
+    --hf-line-strong: rgb(230 236 234 / 0.2);
+    --hf-bg-image: none;
+
+    /* Text */
+    --hf-text: #e6ecea;
+    --hf-text-2: #9aa5a2;
+    --hf-text-3: #7d8885;
+
+    /* Accent: verdigris */
+    --hf-accent: #6fbfae;
+    --hf-accent-hover: #8fd3c4;
+    --hf-accent-dark: #4f9e8e;
+    --hf-accent-ink: #0c0e0e;
+    --hf-accent-2: #c9a86a;
+    --hf-accent-soft: rgb(111 191 174 / 0.13);
+    --hf-btn-hover: #8fd3c4;
+    --hf-signal: #d97757;
+    --hf-star: #c9a86a;
+    --hf-progress: #6fbfae;
+    --hf-progress-height: 3px;
+
+    /* Shape */
+    --hf-radius-card: 2px;
+    --hf-radius: 4px;
+    --hf-radius-sm: 2px;
+    --hf-radius-btn: 2px;
+    --hf-radius-pill: 2px;
+    --hf-radius-tag: 2px;
+    --hf-radius-person: 2px;
+
+    /* Type */
+    --hf-font-ui: "IBM Plex Sans", "Noto Sans", system-ui, sans-serif;
+    --hf-font-display: "IBM Plex Sans", "Noto Sans", system-ui, sans-serif;
+    --hf-font-mono: "IBM Plex Mono", ui-monospace, monospace;
+    --hf-title-weight: 500;
+    --hf-title-tracking: -0.005em;
+    --hf-title-size-mobile: 1.2rem;
+    --hf-detail-title-size: clamp(2.2rem, 3.6vw, 3.4rem);
+    --hf-detail-title-size-mobile: 1.9rem;
+    --hf-detail-title-weight: 500;
+    --hf-detail-section-size: 1.2rem;
+    --hf-login-title-style: normal;
+    --hf-login-title-size: 1.4rem;
+    --hf-meta-font: var(--hf-font-mono);
+    --hf-meta-tracking: 0.02em;
+
+    /* App bar & navigation */
+    --hf-appbar-bg: #0c0e0e;
+    --hf-appbar-line: rgb(230 236 234 / 0.09);
+    --hf-appbar-blur: none;
+    --hf-panel-blur: none;
+    --hf-nav-font: var(--hf-font-mono);
+    --hf-nav-size: 0.78rem;
+    --hf-nav-weight: 500;
+    --hf-nav-tracking: 0.06em;
+    --hf-nav-case: uppercase;
+    --hf-nav-padding: 0.45em 0.8em;
+    --hf-nav-radius: 2px;
+    --hf-nav-icons: none;
+    --hf-nav-hover-bg: rgb(230 236 234 / 0.05);
+    --hf-nav-active-fg: #0c0e0e;
+    --hf-nav-active-bg: #6fbfae;
+    --hf-nav-active-shadow: none;
+
+    /* Cards */
+    --hf-card-hover-shadow: 0 0 0 2px #6fbfae;
+    --hf-card-hover-filter: none;
+    --hf-card-bg-1: #18201e;
+    --hf-card-bg-2: #1c1f1e;
+    --hf-card-bg-3: #151c1b;
+    --hf-card-bg-4: #1f1d19;
+    --hf-card-bg-5: #171b1d;
+    --hf-badge-bg: #6fbfae;
+    --hf-badge-fg: #0c0e0e;
+
+    /* Detail page */
+    --hf-backdrop-veil: linear-gradient(180deg, rgb(12 14 14 / 0.35) 0%, rgb(12 14 14 / 0.8) 55%, #0c0e0e 100%);
+    --hf-grain: none;
+    --hf-grain-opacity: 0;
+    --hf-ribbon-bg: transparent;
+    --hf-chip-bg: transparent;
+    --hf-chip-line: var(--hf-line-strong);
+    --hf-detail-btn-bg: transparent;
+    --hf-detail-btn-radius: 2px;
+    --hf-play-bg: var(--hf-accent);
+    --hf-play-bg-hover: var(--hf-accent-hover);
+    --hf-play-shadow: none;
+    --hf-hero-veil: linear-gradient(90deg, rgb(12 14 14 / 0.94) 0%, rgb(12 14 14 / 0.4) 60%, transparent 100%);
+
+    /* Player */
+    --hf-slider-height: 3px;
+    --hf-slider-thumb: var(--hf-accent);
+    --hf-chapter-markers: block;
+    --hf-skip-bg: #151918;
+    --hf-skip-fg: var(--hf-text);
+    --hf-skip-line: var(--hf-accent);
+
+    /* Plugins */
+    --hf-tag-bg: rgb(12 14 14 / 0.88);
+    --hf-tag-fg: var(--hf-text);
+    --hf-tag-line: var(--hf-line-strong);
+    --hf-pause-blur: 0px;
+
+    /* Effects & logo */
+    --hf-shadow: 0 10px 30px rgb(0 0 0 / 0.5);
+    --hf-logo-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Cellipse cx='78' cy='20' rx='27' ry='7.5' fill='none' stroke='%23000' stroke-width='9' transform='rotate(-10 78 20)'/%3E%3Cpath fill='%23000' fill-rule='evenodd' d='M14 114 C 22 84, 46 50, 92 38 C 80 62, 84 94, 116 114 Q 65 106 14 114 Z'/%3E%3C/svg%3E");
+    --hf-logo-fill: #6fbfae;
+    --hf-logo-wordmark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 451 128'%3E%3Cellipse cx='78' cy='20' rx='27' ry='7.5' fill='none' stroke='%236FBFAE' stroke-width='7.0' transform='rotate(-10 78 20)'/%3E%3Cpath fill='%236FBFAE' fill-rule='evenodd' d='M14 114 C 22 84, 46 50, 92 38 C 80 62, 84 94, 116 114 Q 65 106 14 114 Z M54 76 L54 102 L76 89 Z'/%3E%3Cpath fill='%23E6ECEA' d='M176.128 78.194H162.672V96.0H156.176V55.516H162.672V72.74199999999999H176.128V55.516H182.624V96.0H176.128ZM211.16 96.696Q207.332 96.696 204.519 95.275Q201.706 93.854 199.879 91.186Q198.052 88.518 197.182 84.632Q196.31199999999998 80.746 196.31199999999998 75.758Q196.31199999999998 70.828 197.182 66.913Q198.052 62.998 199.879 60.33Q201.706 57.662 204.519 56.241Q207.332 54.82 211.16 54.82Q214.988 54.82 217.801 56.241Q220.614 57.662 222.441 60.33Q224.268 62.998 225.13799999999998 66.913Q226.00799999999998 70.828 226.00799999999998 75.758Q226.00799999999998 80.746 225.13799999999998 84.632Q224.268 88.518 222.441 91.186Q220.614 93.854 217.801 95.275Q214.988 96.696 211.16 96.696ZM211.16 91.30199999999999Q215.51 91.30199999999999 217.308 88.025Q219.106 84.748 219.106 79.122V72.336Q219.106 66.768 217.308 63.491Q215.51 60.214 211.16 60.214Q206.81 60.214 205.012 63.491Q203.214 66.768 203.214 72.336V79.18Q203.214 84.748 205.012 88.025Q206.81 91.30199999999999 211.16 91.30199999999999ZM241.784 96.0V55.516H248.27999999999997V90.548H266.724V96.0ZM291.43199999999996 96.0V80.746L277.976 55.516H285.226L290.388 65.608L294.56399999999996 74.25H294.912L299.14599999999996 65.608L304.308 55.516H311.38399999999996L297.928 80.746V96.0ZM324.02799999999996 96.0V55.516H350.06999999999994V60.967999999999996H330.52399999999994V72.74199999999999H348.272V78.194H330.52399999999994V96.0ZM365.43999999999994 96.0V91.07H374.95199999999994V60.446H365.43999999999994V55.516H390.96V60.446H381.448V91.07H390.96V96.0ZM412.94199999999995 64.854H412.41999999999996V96.0H406.73599999999993V55.516H415.08799999999997L426.97799999999995 86.662H427.49999999999994V55.516H433.18399999999997V96.0H424.83199999999994Z'/%3E%3C/svg%3E");
+    --hf-wordmark-ratio: 451 / 128;
+}
+
+/* =====================================================================
+   BRIDGE: HolyFin tokens -> Jellyfin 12 palette (--jf-*)
+   Jellyfin 12 builds every theme from these MUI variables. The scope
+   selector (filled in by build.py) is more specific than MUI's own
+   [data-theme="..."], so these values win. The *Channel values (R G B)
+   are generated by build.py from the variant's hex tokens.
+   ===================================================================== */
+html[data-theme] {
+    --jf-palette-primary-main: var(--hf-accent);
+    --jf-palette-primary-light: var(--hf-accent-hover);
+    --jf-palette-primary-dark: var(--hf-accent-dark);
+    --jf-palette-primary-contrastText: var(--hf-accent-ink);
+
+    --jf-palette-secondary-main: var(--hf-accent-2);
+    --jf-palette-secondary-light: var(--hf-accent-2);
+    --jf-palette-secondary-dark: var(--hf-accent-2);
+    --jf-palette-secondary-contrastText: var(--hf-ink);
+
+    --jf-palette-error-main: var(--hf-signal);
+    --jf-palette-error-light: var(--hf-signal);
+    --jf-palette-error-dark: var(--hf-signal);
+
+    --jf-palette-background-default: var(--hf-ink);
+    --jf-palette-background-paper: var(--hf-surface);
+    --jf-palette-background-defaultImage: var(--hf-bg-image);
+
+    --jf-palette-text-primary: var(--hf-text);
+    --jf-palette-text-secondary: var(--hf-text-2);
+    --jf-palette-text-disabled: var(--hf-text-3);
+
+    --jf-palette-divider: var(--hf-line);
+
+    --jf-palette-action-active: var(--hf-text);
+    --jf-palette-action-hover: var(--hf-hover);
+    --jf-palette-action-selected: var(--hf-accent-soft);
+    --jf-palette-action-focus: var(--hf-accent-soft);
+    --jf-palette-action-selectedOpacity: 0.16;
+
+    --jf-palette-AppBar-defaultBg: var(--hf-appbar-bg);
+    --jf-palette-AppBar-darkBg: var(--hf-appbar-bg);
+    --jf-palette-AppBar-transparentBg: transparent;
+    --jf-palette-AppBar-gradient: none;
+    --jf-palette-FilledInput-bg: var(--hf-field);
+    --jf-palette-FilledInput-hoverBg: var(--hf-raised);
+    --jf-palette-Button-inheritContainedBg: var(--hf-raised);
+    --jf-palette-Button-inheritContainedHoverBg: var(--hf-raised);
+    --jf-palette-SnackbarContent-bg: var(--hf-raised);
+    --jf-palette-SnackbarContent-color: var(--hf-text);
+    --jf-palette-Tooltip-bg: var(--hf-raised);
+    --jf-palette-starIcon-main: var(--hf-star);
+
+    --jf-card-borderRadius: var(--hf-radius-card);
+    --jf-palette-primary-mainChannel: 111 191 174;
+    --jf-palette-primary-lightChannel: 143 211 196;
+    --jf-palette-primary-darkChannel: 79 158 142;
+    --jf-palette-primary-contrastTextChannel: 12 14 14;
+    --jf-palette-secondary-mainChannel: 201 168 106;
+    --jf-palette-secondary-lightChannel: 201 168 106;
+    --jf-palette-secondary-darkChannel: 201 168 106;
+    --jf-palette-secondary-contrastTextChannel: 12 14 14;
+    --jf-palette-error-mainChannel: 217 119 87;
+    --jf-palette-error-lightChannel: 217 119 87;
+    --jf-palette-error-darkChannel: 217 119 87;
+    --jf-palette-background-defaultChannel: 12 14 14;
+    --jf-palette-background-paperChannel: 21 25 24;
+    --jf-palette-text-primaryChannel: 230 236 234;
+    --jf-palette-text-secondaryChannel: 154 165 162;
+    --jf-palette-dividerChannel: 230 236 234;
+    --jf-palette-action-activeChannel: 230 236 234;
+    --jf-palette-action-selectedChannel: 111 191 174;
+}
+
+/* ===== core/10-base.css ===== */
+/* =====================================================================
+   BASE: fonts, text, selection, scrollbars, focus
+   MUI compiles its font in, so the font is set per component.
+   ===================================================================== */
+html,
+body,
+button,
+input,
+select,
+textarea,
+.MuiTypography-root,
+.MuiButtonBase-root,
+.MuiInputBase-root,
+.MuiFormLabel-root,
+.MuiListItemText-primary,
+.MuiListItemText-secondary,
+.MuiTab-root,
+.MuiChip-label {
+    font-family: var(--hf-font-ui) !important;
+}
+
+html {
+    background-color: var(--hf-ink);
+    color: var(--hf-text-2);
+    font-optical-sizing: auto;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+::selection {
+    background: var(--hf-accent);
+    color: var(--hf-accent-ink);
+}
+
+* {
+    scrollbar-width: thin;
+    scrollbar-color: var(--hf-raised) transparent;
+}
+
+::-webkit-scrollbar {
+    width: 0.55em;
+    height: 0.55em;
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--hf-raised);
+    border-radius: var(--hf-radius-pill);
+}
+
+::-webkit-scrollbar-track,
+::-webkit-scrollbar-track-piece,
+::-webkit-scrollbar-corner {
+    background: transparent;
+}
+
+/* Headings */
+.sectionTitle,
+.itemName,
+.pageTitle,
+h1,
+h2,
+h3 {
+    color: var(--hf-text);
+}
+
+.sectionTitle {
+    font-family: var(--hf-font-display);
+    font-weight: var(--hf-title-weight);
+    letter-spacing: var(--hf-title-tracking);
+}
+
+.secondaryText,
+.cardText-secondary,
+.fieldDescription,
+.listItemBodyText.secondary,
+.itemMiscInfo,
+.itemOverview,
+.itemGenres,
+.itemExternalLinks {
+    color: var(--hf-text-2);
+}
+
+.fieldDescription {
+    color: var(--hf-text-3);
+}
+
+a {
+    color: var(--hf-accent-hover);
+}
+
+/* Keyboard focus: one consistent ring everywhere */
+:focus-visible {
+    outline: 2px solid var(--hf-accent);
+    outline-offset: 2px;
+}
+
+.MuiButtonBase-root.Mui-focusVisible {
+    outline: 2px solid var(--hf-accent);
+    outline-offset: 2px;
+}
+
+/* Page background */
+.backgroundContainer:not(.withBackdrop) {
+    background-color: var(--hf-ink);
+}
+
+/* ===== core/20-controls.css ===== */
+/* =====================================================================
+   CONTROLS: buttons, fields, toggles, tabs, spinner
+   Jellyfin 12 mixes MUI components with the older emby-* ones,
+   so both families get the same look.
+   ===================================================================== */
+.MuiButton-root {
+    border-radius: var(--hf-radius-btn);
+    font-weight: 600;
+    text-transform: none;
+    letter-spacing: 0;
+}
+
+.MuiButton-containedPrimary,
+.button-submit {
+    background: var(--hf-accent) !important;
+    color: var(--hf-accent-ink) !important;
+    box-shadow: none !important;
+}
+
+@media (hover: hover) {
+    .MuiButton-containedPrimary:hover,
+    .button-submit:hover {
+        background: var(--hf-btn-hover) !important;
+    }
+}
+
+.raised,
+.fab,
+a[data-role="button"] {
+    background: var(--hf-raised);
+    color: var(--hf-text);
+    border-radius: var(--hf-radius-btn);
+    box-shadow: none;
+}
+
+@media (hover: hover) {
+    .raised:hover,
+    .fab:hover {
+        background: var(--hf-hover-strong);
+    }
+}
+
+.button-flat:hover,
+.paper-icon-button-light:hover {
+    color: var(--hf-text);
+}
+
+.button-accent-flat,
+.button-link {
+    color: var(--hf-accent-hover) !important;
+}
+
+/* Fields */
+.MuiFilledInput-root,
+.emby-input,
+.emby-textarea,
+.emby-select-withcolor {
+    background-color: var(--hf-field) !important;
+    border: 1px solid var(--hf-line) !important;
+    border-radius: var(--hf-radius-sm) !important;
+    color: var(--hf-text) !important;
+}
+
+.MuiFilledInput-root::before,
+.MuiFilledInput-root::after {
+    display: none;
+}
+
+.emby-input:focus,
+.emby-textarea:focus,
+.emby-select-withcolor:focus,
+.MuiFilledInput-root.Mui-focused {
+    border-color: var(--hf-accent) !important;
+    box-shadow: 0 0 0 3px var(--hf-accent-soft);
+}
+
+.emby-select-withcolor > option {
+    background: var(--hf-surface);
+    color: var(--hf-text);
+}
+
+.inputLabel,
+.selectLabel,
+.textareaLabel,
+.MuiFormLabel-root {
+    color: var(--hf-text-2) !important;
+}
+
+.inputLabelFocused,
+.selectLabelFocused,
+.textareaLabelFocused,
+.MuiFormLabel-root.Mui-focused {
+    color: var(--hf-accent-hover) !important;
+}
+
+/* Checkboxes, switches, radios */
+.emby-checkbox:checked + span + .checkboxOutline {
+    background-color: var(--hf-accent);
+    border-color: var(--hf-accent);
+}
+
+.emby-checkbox:checked + span + .checkboxOutline > .checkboxIcon-checked {
+    color: var(--hf-accent-ink) !important;
+}
+
+.mdl-switch__input:checked + .mdl-switch__label + .mdl-switch__trackContainer > .mdl-switch__thumb {
+    background: var(--hf-accent);
+}
+
+.mdl-switch__input:checked + .mdl-switch__label + .mdl-switch__trackContainer > .mdl-switch__track {
+    background: var(--hf-accent-soft);
+}
+
+.mdl-radio__inner-circle,
+.mdl-radio.show-focus .mdl-radio__button:focus + .mdl-radio__circles .mdl-radio__outer-circle,
+.mdl-radio.show-focus .mdl-radio__button:focus + .mdl-radio__circles .mdl-radio__inner-circle {
+    color: var(--hf-accent);
+}
+
+.MuiSwitch-switchBase.Mui-checked {
+    color: var(--hf-accent) !important;
+}
+
+.MuiSwitch-switchBase.Mui-checked + .MuiSwitch-track {
+    background-color: var(--hf-accent) !important;
+}
+
+/* Spinner */
+.mdl-spinner__layer-1,
+.mdl-spinner__layer-2,
+.mdl-spinner__layer-3,
+.mdl-spinner__layer-4 {
+    border-color: var(--hf-accent);
+}
+
+/* Tabs (Movies / Suggestions / Genres …) */
+.emby-tab-button {
+    color: var(--hf-text-2);
+    transition: color 0.15s ease;
+}
+
+.emby-tab-button:hover {
+    color: var(--hf-text);
+}
+
+.emby-tab-button-active,
+.emby-tab-button-active.show-focus:focus {
+    color: var(--hf-text);
+}
+
+.emby-tabs-slider .emby-tab-button-active,
+.MuiTabs-indicator {
+    box-shadow: inset 0 -2px 0 var(--hf-accent);
+}
+
+.MuiTabs-indicator {
+    background: var(--hf-accent);
+}
+
+.MuiTab-root.Mui-selected {
+    color: var(--hf-text) !important;
+}
+
+/* Alphabet picker */
+.alphaPickerButton {
+    color: var(--hf-text-3);
+}
+
+.alphaPickerButton-selected {
+    color: var(--hf-accent-hover);
+    background: transparent;
+}
+
+/* Chips */
+.MuiChip-root {
+    border-radius: var(--hf-radius-sm);
+}
+
+/* Tooltips */
+.MuiTooltip-tooltip {
+    background: var(--hf-raised) !important;
+    color: var(--hf-text) !important;
+    border: 1px solid var(--hf-line);
+    border-radius: var(--hf-radius-sm) !important;
+    font-family: var(--hf-font-ui) !important;
+}
+
+/* ===== core/30-appbar-drawer.css ===== */
+/* =====================================================================
+   APP BAR, LIBRARY NAVIGATION, DRAWER, MENUS, DIALOGS
+   ===================================================================== */
+
+/* Logo: hides the Jellyfin icon inside its own box (object-position)
+   and paints the HolyFin mark there, tinted by --hf-logo-fill. */
+img[src*="icon-transparent"] {
+    object-position: -99999px 99999px;
+    background: var(--hf-logo-fill);
+    -webkit-mask: var(--hf-logo-mask) center / contain no-repeat;
+    mask: var(--hf-logo-mask) center / contain no-repeat;
+}
+
+.pageTitleWithDefaultLogo {
+    background-image: var(--hf-logo-wordmark) !important;
+}
+
+/* App bar (not the transparent one over the video player) */
+.MuiAppBar-root:not(.MuiAppBar-colorTransparent) {
+    background-color: var(--hf-appbar-bg) !important;
+    background-image: none !important;
+    -webkit-backdrop-filter: var(--hf-appbar-blur);
+    backdrop-filter: var(--hf-appbar-blur);
+    border-bottom: 1px solid var(--hf-appbar-line);
+    box-shadow: none !important;
+    color: var(--hf-text) !important;
+}
+
+/* Library links: one line, never squeezed */
+.MuiAppBar-root .MuiButton-text:not(:has(img)):not(:has(.MuiTypography-root)) {
+    flex-shrink: 0;
+    min-width: 0;
+    white-space: nowrap;
+    margin: 0 0.1em;
+    padding: var(--hf-nav-padding);
+    border-radius: var(--hf-nav-radius);
+    font-family: var(--hf-nav-font) !important;
+    font-size: var(--hf-nav-size);
+    font-weight: var(--hf-nav-weight);
+    letter-spacing: var(--hf-nav-tracking);
+    text-transform: var(--hf-nav-case);
+    line-height: 1.4;
+    color: var(--hf-text-2);
+    transition: background-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.MuiAppBar-root .MuiButton-text:not(:has(img)):not(:has(.MuiTypography-root)) .MuiButton-startIcon {
+    display: var(--hf-nav-icons);
+    margin-left: 0;
+    margin-right: 0.45em;
+}
+
+.MuiAppBar-root .MuiButton-text:not(:has(img)):not(:has(.MuiTypography-root)) .MuiButton-startIcon > * {
+    font-size: 1.1rem;
+}
+
+@media (max-width: 1700px) {
+    .MuiAppBar-root .MuiButton-text:not(:has(img)):not(:has(.MuiTypography-root)) .MuiButton-startIcon {
+        display: none;
+    }
+}
+
+@media (hover: hover) {
+    .MuiAppBar-root .MuiButton-text:not(:has(img)):not(:has(.MuiTypography-root)):hover {
+        color: var(--hf-text);
+        background-color: var(--hf-nav-hover-bg);
+    }
+}
+
+/* Active library */
+.MuiAppBar-root .MuiButton-textPrimary {
+    color: var(--hf-nav-active-fg) !important;
+    background-color: var(--hf-nav-active-bg) !important;
+    box-shadow: var(--hf-nav-active-shadow);
+}
+
+/* Library title in the app bar ("Movies" + count) */
+.MuiAppBar-root .MuiButton-text:has(.MuiTypography-root) {
+    color: var(--hf-text);
+    text-transform: none;
+}
+
+.MuiAppBar-root .MuiTypography-h2 {
+    font-family: var(--hf-font-display) !important;
+    font-weight: var(--hf-title-weight);
+    letter-spacing: var(--hf-title-tracking);
+}
+
+/* Server button (logo + name) */
+.MuiAppBar-root .MuiButton-text:has(img) {
+    color: var(--hf-text);
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    text-transform: none;
+}
+
+.MuiAppBar-root .MuiButton-text:has(img) img {
+    max-height: 22px;
+    max-width: 22px;
+}
+
+.MuiAppBar-root .MuiIconButton-root {
+    color: var(--hf-text-2);
+}
+
+@media (hover: hover) {
+    .MuiAppBar-root .MuiIconButton-root:hover {
+        color: var(--hf-text);
+        background-color: var(--hf-hover);
+    }
+}
+
+/* Legacy / TV header */
+.skinHeader {
+    color: var(--hf-text);
+}
+
+.skinHeader-withBackground:not(.osdHeader),
+.skinHeader.semiTransparent:not(.osdHeader) {
+    background-color: var(--hf-appbar-bg) !important;
+    -webkit-backdrop-filter: var(--hf-appbar-blur);
+    backdrop-filter: var(--hf-appbar-blur);
+}
+
+/* Drawer */
+.MuiDrawer-paper {
+    background-color: var(--hf-drawer-bg) !important;
+    background-image: none !important;
+    -webkit-backdrop-filter: var(--hf-panel-blur);
+    backdrop-filter: var(--hf-panel-blur);
+    border-right: 1px solid var(--hf-line) !important;
+}
+
+.MuiDrawer-paper .MuiListItemButton-root {
+    border-radius: var(--hf-radius-sm);
+    margin: 0.1em 0.5em;
+}
+
+.MuiDrawer-paper .MuiListItemButton-root.Mui-selected {
+    background-color: var(--hf-accent-soft);
+    box-shadow: inset 2px 0 0 var(--hf-accent);
+}
+
+.MuiDrawer-paper .MuiListItemButton-root.Mui-selected .MuiListItemIcon-root,
+.MuiDrawer-paper .MuiListItemButton-root.Mui-selected .MuiListItemText-primary {
+    color: var(--hf-text);
+}
+
+.MuiDrawer-paper .MuiListSubheader-root {
+    background: transparent;
+    color: var(--hf-text-3);
+    font-family: var(--hf-font-mono) !important;
+    font-size: 0.72rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+}
+
+.MuiDrawer-paper .MuiDivider-root {
+    border-color: var(--hf-line);
+}
+
+/* Menus, popovers, dialogs */
+.MuiMenu-paper,
+.MuiPopover-paper,
+.MuiDialog-paper,
+.actionSheet,
+.dialog:not(.dialog-fullscreen):not(.dialog-fullscreen-lowres) {
+    background-color: var(--hf-overlay) !important;
+    background-image: none !important;
+    -webkit-backdrop-filter: var(--hf-panel-blur);
+    backdrop-filter: var(--hf-panel-blur);
+    border: 1px solid var(--hf-line);
+    border-radius: var(--hf-radius) !important;
+    box-shadow: var(--hf-shadow) !important;
+}
+
+.MuiMenu-paper,
+.MuiPopover-paper {
+    margin-top: 0.35em;
+}
+
+.MuiMenuItem-root,
+.actionSheetMenuItem {
+    border-radius: var(--hf-radius-sm);
+    margin: 0 0.35em;
+}
+
+@media (hover: hover) {
+    .actionSheetMenuItem:hover,
+    .MuiMenuItem-root:hover {
+        background-color: var(--hf-hover) !important;
+    }
+}
+
+.MuiMenuItem-root.Mui-selected {
+    background-color: var(--hf-accent-soft) !important;
+}
+
+.formDialogHeader:not(.formDialogHeader-clear),
+.formDialogFooter:not(.formDialogFooter-clear) {
+    background-color: transparent;
+    border-color: var(--hf-line);
+}
+
+.dialogBackdropOpened {
+    background-color: rgb(0 0 0 / 0.6);
+}
+
+.toast {
+    background: var(--hf-raised);
+    color: var(--hf-text);
+    border: 1px solid var(--hf-line);
+    border-radius: var(--hf-radius-sm);
+    box-shadow: var(--hf-shadow);
+}
+
+/* Search */
+.searchFields .emby-input,
+.MuiAppBar-root .MuiInputBase-root {
+    border-radius: var(--hf-radius-btn) !important;
+}
+
+/* ===== core/40-cards.css ===== */
+/* =====================================================================
+   CARDS, LISTS, INDICATORS, PROGRESS
+   ===================================================================== */
+
+/* Jellyfin gives cards "contain: paint", which clips rings and shadows */
+.card:not(.show-animation) {
+    contain: layout style;
+}
+
+.cardBox:not(.visualCardBox) .cardPadder,
+.visualCardBox,
+.paperList {
+    background-color: var(--hf-surface);
+}
+
+.visualCardBox,
+.paperList {
+    border: 1px solid var(--hf-line);
+    border-radius: var(--hf-radius-card);
+}
+
+.cardScalable,
+.cardImageContainer,
+.cardContent {
+    border-radius: var(--hf-radius-card);
+}
+
+.cardScalable {
+    transition: box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.cardImageContainer {
+    transition: filter 0.2s ease;
+}
+
+/* Hover: ring instead of zoom */
+@media (hover: hover) and (pointer: fine) {
+    .card:hover .cardScalable {
+        box-shadow: var(--hf-card-hover-shadow);
+    }
+
+    .card:hover .cardImageContainer {
+        filter: var(--hf-card-hover-filter);
+    }
+}
+
+/* TV / keyboard focus */
+.card.show-focus:focus .cardScalable,
+.card.show-focus:focus .cardBox.visualCardBox,
+.card:focus-visible .cardScalable {
+    box-shadow: 0 0 0 3px var(--hf-accent) !important;
+}
+
+.cardOverlayContainer {
+    background: linear-gradient(180deg, transparent 40%, rgb(0 0 0 / 0.7) 100%);
+    border-radius: var(--hf-radius-card);
+}
+
+.cardOverlayButton {
+    color: var(--hf-text);
+}
+
+.cardText {
+    color: var(--hf-text);
+}
+
+.cardText-secondary {
+    color: var(--hf-text-2);
+}
+
+/* Counters on posters */
+.playedIndicator,
+.countIndicator,
+.fullSyncIndicator,
+.mediaSourceIndicator {
+    background: var(--hf-badge-bg) !important;
+    color: var(--hf-badge-fg) !important;
+    box-shadow: 0 2px 8px rgb(0 0 0 / 0.45);
+}
+
+/* Progress bars (legacy cards, MUI cards, OSD icon) */
+.itemProgressBar {
+    background: rgb(255 255 255 / 0.18);
+    height: var(--hf-progress-height);
+    border-radius: var(--hf-radius-pill);
+    overflow: hidden;
+}
+
+.itemProgressBarForeground {
+    background: var(--hf-progress) !important;
+}
+
+/* Jellyfin hard-codes #00a4dc on the MUI progress bar */
+.MuiLinearProgress-root {
+    background-color: rgb(255 255 255 / 0.18) !important;
+}
+
+.MuiLinearProgress-root .MuiLinearProgress-bar {
+    background: var(--hf-progress) !important;
+}
+
+.iconOsdProgressInner {
+    background: var(--hf-accent);
+}
+
+/* Cards without an image */
+.defaultCardBackground1 { background-color: var(--hf-card-bg-1); }
+.defaultCardBackground2 { background-color: var(--hf-card-bg-2); }
+.defaultCardBackground3 { background-color: var(--hf-card-bg-3); }
+.defaultCardBackground4 { background-color: var(--hf-card-bg-4); }
+.defaultCardBackground5 { background-color: var(--hf-card-bg-5); }
+
+.cardImageIcon {
+    color: var(--hf-text-3);
+}
+
+/* Lists */
+.listItem {
+    border-radius: var(--hf-radius-sm);
+}
+
+.listItemImage,
+.listItem-largeImage .listItemImage {
+    border-radius: var(--hf-radius-sm);
+}
+
+.listItemIcon:not(.listItemIcon-transparent) {
+    background-color: var(--hf-accent);
+    color: var(--hf-accent-ink);
+}
+
+@media (hover: hover) {
+    .listItemImageButton:hover {
+        color: var(--hf-accent-hover);
+    }
+}
+
+/* Library page: first row was clipped by the sticky toolbar on hover */
+:root:has(.MuiAppBar-root) .libraryPage .itemsContainer.vertical-wrap {
+    padding-top: 0.35em;
+}
+
+/* ===== core/50-details.css ===== */
+/* =====================================================================
+   ITEM DETAIL PAGE
+   ===================================================================== */
+
+/* Backdrop: vignette + optional grain, always behind the content */
+.backdropContainer::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 2;
+    pointer-events: none;
+    background: var(--hf-backdrop-veil);
+}
+
+.backdropContainer::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 3;
+    pointer-events: none;
+    background-image: var(--hf-grain);
+    background-size: 160px 160px;
+    opacity: var(--hf-grain-opacity);
+}
+
+/* Never darken the video: some clients (Jellyfin Media Player, Android)
+   draw the video behind a transparent page */
+html.transparentDocument .backdropContainer::after,
+html.transparentDocument .backdropContainer::before {
+    display: none;
+}
+
+.itemBackdrop {
+    position: relative;
+}
+
+.layout-mobile .itemBackdrop::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    background: linear-gradient(180deg, transparent 40%, var(--hf-ink) 100%);
+}
+
+.itemBackdropProgressBar {
+    z-index: 1;
+}
+
+.detailRibbon {
+    background: var(--hf-ribbon-bg) !important;
+    -webkit-backdrop-filter: var(--hf-panel-blur);
+    backdrop-filter: var(--hf-panel-blur);
+}
+
+/* Title */
+.nameContainer .itemName.parentNameLast {
+    font-family: var(--hf-font-display);
+    font-weight: var(--hf-detail-title-weight);
+    font-size: var(--hf-detail-title-size);
+    letter-spacing: var(--hf-title-tracking);
+    line-height: 1.05;
+    color: var(--hf-text);
+}
+
+.nameContainer .itemName.subtitle,
+.nameContainer .itemName.originalTitle {
+    color: var(--hf-text-2);
+    font-family: var(--hf-font-ui);
+}
+
+/* Metadata line (year, runtime, rating …) */
+.itemMiscInfo {
+    font-family: var(--hf-meta-font);
+    font-variant-numeric: tabular-nums;
+    letter-spacing: var(--hf-meta-tracking);
+}
+
+.mediaInfoText {
+    background: var(--hf-chip-bg);
+    color: var(--hf-text);
+    border: 1px solid var(--hf-chip-line);
+    border-radius: var(--hf-radius-sm);
+}
+
+.mediaInfoOfficialRating {
+    background: transparent;
+    color: var(--hf-text);
+    border: 1px solid var(--hf-line-strong);
+    border-radius: var(--hf-radius-sm);
+    padding: 0.05em 0.45em;
+}
+
+.starRatingContainer .material-icons,
+.mediaInfoCriticRatingFresh {
+    color: var(--hf-star);
+}
+
+/* Poster */
+.detailImageContainer .card .cardScalable,
+.itemDetailImage {
+    border-radius: var(--hf-radius-card) !important;
+    box-shadow: var(--hf-shadow);
+}
+
+/* Action buttons */
+.mainDetailButtons .detailButton {
+    background: var(--hf-detail-btn-bg);
+    border: 1px solid var(--hf-line);
+    border-radius: var(--hf-detail-btn-radius) !important;
+    margin: 0 0.25em !important;
+    color: var(--hf-text);
+    transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+@media (hover: hover) {
+    .mainDetailButtons .detailButton:hover {
+        background: var(--hf-hover-strong);
+        border-color: var(--hf-line-strong);
+    }
+}
+
+/* Main play / resume button */
+.mainDetailButtons .btnPlay {
+    background: var(--hf-play-bg) !important;
+    color: var(--hf-accent-ink) !important;
+    border-color: transparent !important;
+    box-shadow: var(--hf-play-shadow);
+}
+
+@media (hover: hover) {
+    .mainDetailButtons .btnPlay:hover {
+        background: var(--hf-play-bg-hover) !important;
+    }
+}
+
+.mainDetailButtons .btnUserRating.ratingbutton-withrating,
+.mainDetailButtons .btnUserRating .ratingbutton-icon-withrating {
+    color: var(--hf-signal) !important;
+}
+
+/* Overview, details group (genres, director …) */
+.itemOverview {
+    line-height: 1.6;
+    max-width: 72ch;
+}
+
+.itemDetailsGroup .label {
+    color: var(--hf-text-3);
+}
+
+.itemDetailsGroup .content a,
+.itemExternalLinks a {
+    color: var(--hf-text);
+    text-decoration: none;
+    border-bottom: 1px solid var(--hf-line-strong);
+}
+
+@media (hover: hover) {
+    .itemDetailsGroup .content a:hover,
+    .itemExternalLinks a:hover {
+        border-bottom-color: var(--hf-accent);
+    }
+}
+
+/* Seasons / episodes / cast */
+.detailSection .sectionTitle,
+.verticalSection-extrabottompadding .sectionTitle {
+    font-size: var(--hf-detail-section-size);
+}
+
+.personCard .cardScalable,
+.personCard .cardImageContainer {
+    border-radius: var(--hf-radius-person);
+}
+
+/* ===== core/51-login.css ===== */
+/* =====================================================================
+   LOGIN
+   ===================================================================== */
+#loginPage {
+    background-color: var(--hf-ink);
+}
+
+/* Wordmark above the form */
+#loginPage > .padded-left::before {
+    content: "";
+    display: block;
+    width: min(320px, 70vw);
+    aspect-ratio: var(--hf-wordmark-ratio);
+    margin: 0 auto 2.2em;
+    background: var(--hf-logo-wordmark) center / contain no-repeat;
+}
+
+#loginPage .sectionTitle,
+#loginPage .visualLoginForm > h1 {
+    font-family: var(--hf-font-display);
+    font-style: var(--hf-login-title-style);
+    font-weight: var(--hf-title-weight);
+    font-size: var(--hf-login-title-size);
+    color: var(--hf-text);
+}
+
+#loginPage .manualLoginForm,
+#loginPage .readOnlyContent {
+    max-width: 24em !important;
+}
+
+#loginPage .loginDisclaimer {
+    color: var(--hf-text-3);
+}
+
+#loginPage .button-submit {
+    border-radius: var(--hf-radius-btn);
+    font-weight: 600;
+}
+
+#loginPage .raised.cancel {
+    background: transparent;
+    border: 1px solid var(--hf-line);
+    color: var(--hf-text-2);
+}
+
+/* ===== core/60-player.css ===== */
+/* =====================================================================
+   VIDEO PLAYER (OSD), SEEK BAR, SKIP BUTTON, NOW-PLAYING BAR
+   ===================================================================== */
+.videoOsdBottom {
+    background: linear-gradient(0deg, rgb(0 0 0 / 0.88) 0%, rgb(0 0 0 / 0.5) 55%, transparent 100%) !important;
+}
+
+.osdTimeText,
+.osdPositionText,
+.osdDurationText,
+.endsAtText,
+.osdMediaStatus {
+    font-family: var(--hf-font-mono) !important;
+    font-variant-numeric: tabular-nums;
+    color: var(--hf-text-2);
+}
+
+.osdTitle,
+.videoOsdBottom .osdTitle {
+    font-family: var(--hf-font-display);
+    color: var(--hf-text);
+}
+
+/* Seek bar */
+.mdl-slider-background-flex {
+    background: rgb(255 255 255 / 0.2);
+    border-radius: var(--hf-radius-pill);
+    height: var(--hf-slider-height);
+}
+
+.mdl-slider-background-lower {
+    background: var(--hf-progress) !important;
+}
+
+.mdl-slider-background-upper {
+    background: rgb(255 255 255 / 0.32);
+}
+
+.mdl-slider::-webkit-slider-thumb {
+    background: var(--hf-slider-thumb);
+    box-shadow: 0 0 0 4px var(--hf-accent-soft);
+}
+
+.mdl-slider::-moz-range-thumb {
+    background: var(--hf-slider-thumb);
+    box-shadow: 0 0 0 4px var(--hf-accent-soft);
+}
+
+.sliderBubble {
+    background: var(--hf-overlay);
+    color: var(--hf-text);
+    border: 1px solid var(--hf-line);
+    border-radius: var(--hf-radius-sm);
+    font-family: var(--hf-font-mono);
+}
+
+.sliderMarker.watched {
+    background-color: var(--hf-accent);
+}
+
+.sliderMarker.unwatched {
+    background-color: rgb(255 255 255 / 0.4);
+}
+
+/* Chapter markers are hidden on desktop (shown on phones) */
+@media (min-width: 769px) {
+    .sliderMarkerContainer {
+        display: var(--hf-chapter-markers);
+    }
+}
+
+/* Skip intro / credits (media segments) */
+.skip-button {
+    background: var(--hf-skip-bg) !important;
+    color: var(--hf-skip-fg) !important;
+    border: 1px solid var(--hf-skip-line) !important;
+    border-radius: var(--hf-radius-btn) !important;
+    font-family: var(--hf-font-ui) !important;
+    font-weight: 600 !important;
+    -webkit-backdrop-filter: var(--hf-panel-blur);
+    backdrop-filter: var(--hf-panel-blur);
+    transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+@media (hover: hover) {
+    .skip-button:hover {
+        background: var(--hf-btn-hover) !important;
+        color: var(--hf-accent-ink) !important;
+    }
+}
+
+/* Keep the skip button out of the way of the trickplay preview */
+body:has(.videoOsdBottom .sliderBubble:not(.hide)) .skip-button-container {
+    opacity: 0;
+    pointer-events: none;
+}
+
+/* Now-playing bar (music) */
+.nowPlayingBar {
+    background: var(--hf-overlay) !important;
+    -webkit-backdrop-filter: var(--hf-panel-blur);
+    backdrop-filter: var(--hf-panel-blur);
+    border-top: 1px solid var(--hf-line);
+}
+
+.nowPlayingBarTop .mdl-slider-background-lower {
+    background: var(--hf-accent) !important;
+}
+
+/* ===== core/80-tv-motion.css ===== */
+/* =====================================================================
+   TV LAYOUT, PHONES, REDUCED MOTION
+   ===================================================================== */
+
+/* TV layout (legacy app on TVs): no blur, no grain, strong focus */
+html.layout-tv {
+    --hf-appbar-blur: none;
+    --hf-panel-blur: none;
+    --hf-grain-opacity: 0;
+}
+
+html.layout-tv .card.show-focus:focus .cardScalable,
+html.layout-tv .card.show-focus:focus .cardBox.visualCardBox {
+    box-shadow: 0 0 0 4px var(--hf-accent) !important;
+    transform: none !important;
+}
+
+html.layout-tv .emby-button.show-focus:focus,
+html.layout-tv .listItem.show-focus:focus {
+    background: var(--hf-accent) !important;
+    color: var(--hf-accent-ink) !important;
+    transform: none !important;
+}
+
+/* Phones */
+@media (max-width: 600px) {
+    :root {
+        --hf-detail-title-size: var(--hf-detail-title-size-mobile);
+    }
+
+    .sectionTitle {
+        font-size: var(--hf-title-size-mobile);
+    }
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+/* ===== core/95-plugins.css ===== */
+/* =====================================================================
+   PLUGINS: Jellyfin Enhanced, Seerr, Media Bar Enhanced, HoverTrailer
+   Class names come from the plugin docs; marked ones were not
+   confirmed in the docs and only take effect if the class exists.
+   ===================================================================== */
+
+/* --- Jellyfin Enhanced: panel --- */
+#jellyfin-enhanced-panel {
+    background: var(--hf-overlay) !important;
+    color: var(--hf-text) !important;
+    border: 1px solid var(--hf-line) !important;
+    border-radius: var(--hf-radius) !important;
+    box-shadow: var(--hf-shadow) !important;
+    -webkit-backdrop-filter: var(--hf-panel-blur) !important;
+    backdrop-filter: var(--hf-panel-blur) !important;
+    font-family: var(--hf-font-ui) !important;
+}
+
+#jellyfin-enhanced-panel > .panel-header,
+#jellyfin-enhanced-panel .panel-footer,
+#jellyfin-enhanced-panel .je-panel-nav {
+    background: transparent !important;
+    border-color: var(--hf-line) !important;
+}
+
+#jellyfin-enhanced-panel .tab-button {
+    color: var(--hf-text-2) !important;
+    border-radius: var(--hf-radius-sm) !important;
+}
+
+#jellyfin-enhanced-panel .tab-button.active {
+    color: var(--hf-accent-ink) !important;
+    background: var(--hf-accent) !important;
+}
+
+#jellyfin-enhanced-panel .je-panel-search {
+    background: var(--hf-field) !important;
+    border: 1px solid var(--hf-line) !important;
+    border-radius: var(--hf-radius-sm) !important;
+    color: var(--hf-text) !important;
+}
+
+.jellyfin-enhanced-toast {
+    background: var(--hf-raised) !important;
+    color: var(--hf-text) !important;
+    border: 1px solid var(--hf-line) !important;
+    border-radius: var(--hf-radius-sm) !important;
+}
+
+/* --- Jellyfin Enhanced: tags on posters --- */
+.quality-overlay-container .quality-overlay-label,
+.genre-overlay-container .genre-text,
+.logo-overlay-container .je-logo-chip {
+    background: var(--hf-tag-bg) !important;
+    color: var(--hf-tag-fg) !important;
+    border: 1px solid var(--hf-tag-line) !important;
+    border-radius: var(--hf-radius-tag) !important;
+    font-family: var(--hf-font-mono) !important;
+    letter-spacing: 0.04em;
+    box-shadow: none !important;
+}
+
+.quality-overlay-container .quality-overlay-label[data-quality="4K"],
+.quality-overlay-container .quality-overlay-label[data-quality="HDR"],
+.quality-overlay-container .quality-overlay-label[data-quality="Dolby Vision"] {
+    background: var(--hf-accent) !important;
+    color: var(--hf-accent-ink) !important;
+    border-color: transparent !important;
+}
+
+/* --- Jellyfin Enhanced: pause screen --- */
+#pause-screen-overlay {
+    --pause-screen-blur: var(--hf-pause-blur);
+    font-family: var(--hf-font-ui);
+}
+
+#pause-screen-overlay #pause-screen-plot {
+    color: var(--hf-text-2);
+}
+
+/* --- Seerr (via Jellyfin Enhanced) --- */
+.jellyseerr-issue-textarea,
+.jellyseerr-radio-option {
+    background: var(--hf-field) !important;
+    border: 1px solid var(--hf-line) !important;
+    border-radius: var(--hf-radius-sm) !important;
+    color: var(--hf-text) !important;
+}
+
+/* not confirmed in the docs */
+.jellyseerr-section .sectionTitle {
+    font-family: var(--hf-font-display);
+}
+
+.jellyseerr-button-request {
+    background: transparent !important;
+    color: var(--hf-text) !important;
+    border: 1px solid var(--hf-accent) !important;
+    border-radius: var(--hf-radius-btn) !important;
+}
+
+.jellyseerr-button-available {
+    background: var(--hf-accent) !important;
+    color: var(--hf-accent-ink) !important;
+    border-radius: var(--hf-radius-btn) !important;
+}
+
+.jellyseerr-button-pending,
+.jellyseerr-button-processing,
+.jellyseerr-button-partially-available {
+    background: var(--hf-raised) !important;
+    color: var(--hf-text-2) !important;
+    border-radius: var(--hf-radius-btn) !important;
+}
+
+.jellyseerr-button-error,
+.jellyseerr-button-offline {
+    background: transparent !important;
+    color: var(--hf-text) !important;
+    border: 1px solid var(--hf-signal) !important;
+    border-radius: var(--hf-radius-btn) !important;
+}
+
+/* --- Media Bar Enhanced --- */
+#slides-container .backdrop-overlay,
+#slides-container .gradient-overlay {
+    background: var(--hf-hero-veil) !important;
+}
+
+#slides-container .play-button {
+    background: var(--hf-play-bg) !important;
+    color: var(--hf-accent-ink) !important;
+    border-radius: var(--hf-radius-btn) !important;
+    border: none !important;
+    font-family: var(--hf-font-ui) !important;
+    font-weight: 600 !important;
+}
+
+#slides-container .trailer-button,
+#slides-container .pause-button,
+#slides-container .detail-button,
+#slides-container .favorite-button {
+    background: var(--hf-detail-btn-bg) !important;
+    color: var(--hf-text) !important;
+    border: 1px solid var(--hf-line) !important;
+}
+
+#slides-container .dots-container .dot {
+    background: rgb(255 255 255 / 0.3) !important;
+    border-radius: var(--hf-radius-pill) !important;
+}
+
+#slides-container .dots-container .dot.active {
+    background: var(--hf-accent) !important;
+}
+
+#slides-container .info-container,
+#slides-container .plot-container {
+    font-family: var(--hf-font-ui) !important;
+    color: var(--hf-text) !important;
+}
+
+/* ===== variant rules ===== */
+
+/* Numbered sections: "01 / Continue watching" */
+html .homeSectionsContainer {
+    counter-reset: hf-section;
+}
+
+html .homeSectionsContainer .verticalSection {
+    counter-increment: hf-section;
+}
+
+html .sectionTitle-cards,
+html .homeSectionsContainer .sectionTitle {
+    font-size: 1.05rem;
+    font-weight: 500;
+    letter-spacing: 0.01em;
+}
+
+html .homeSectionsContainer .sectionTitle-cards::before,
+html .homeSectionsContainer .sectionTitle::before {
+    content: counter(hf-section, decimal-leading-zero) " /";
+    margin-right: 0.6em;
+    font-family: var(--hf-font-mono);
+    font-weight: 500;
+    color: var(--hf-accent);
+}
+
+html .homeSectionsContainer .sectionTitleContainer {
+    border-top: 1px solid var(--hf-line);
+    padding-top: 0.7em;
+    margin-right: 3.3%;
+}
+
+/* Card text in mono */
+html .cardText-secondary {
+    font-family: var(--hf-font-mono);
+    font-size: 0.76em;
+}
+
+/* Detail page: details as an archive card */
+html .itemDetailsGroup {
+    display: grid;
+    grid-template-columns: max-content 1fr;
+    column-gap: 2em;
+    row-gap: 0.5em;
+    margin-top: 1.5em;
+    padding: 1em 1.2em;
+    border: 1px solid var(--hf-line);
+    background: var(--hf-surface);
+}
+
+html .itemDetailsGroup .detailsGroupItem {
+    display: contents;
+}
+
+html .itemDetailsGroup .label {
+    font-family: var(--hf-font-mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--hf-text-3);
+    padding-top: 0.2em;
+}
+
+html .itemDetailsGroup .content {
+    color: var(--hf-text);
+}
+
+html .itemDetailsGroup .content a {
+    border-bottom: none;
+}
+
+html .mainDetailButtons .detailButton {
+    border-color: var(--hf-line-strong);
+}
+
+html .nameContainer .itemName.parentNameLast {
+    letter-spacing: -0.02em;
+}
+
+/* Thin mono labels for tabs */
+html .emby-tab-button {
+    font-family: var(--hf-font-mono);
+    font-size: 0.8rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}

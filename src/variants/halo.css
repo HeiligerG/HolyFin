@@ -1,0 +1,144 @@
+/* @variant halo
+   @title   Halo
+   @mood    Deep blue night, indigo-to-cyan light, glass bar, rounded cards.
+            The successor of HolyFin v2 "Deep Blue".
+   @fonts   inter
+*/
+
+/* ---------------------------------------------------------------- TOKENS */
+%TOKENSCOPE {
+    /* Surfaces */
+    --hf-ink: #0a0e1a;
+    --hf-surface: #141a30;
+    --hf-raised: #1b2240;
+    --hf-field: rgb(148 163 255 / 0.07);
+    --hf-overlay: rgb(20 26 48 / 0.94);
+    --hf-drawer-bg: rgb(14 19 38 / 0.94);
+    --hf-hover: rgb(148 163 255 / 0.08);
+    --hf-hover-strong: rgb(148 163 255 / 0.16);
+    --hf-line: rgb(148 163 255 / 0.12);
+    --hf-line-strong: rgb(148 163 255 / 0.24);
+    --hf-bg-image: radial-gradient(1200px 640px at 8% -12%, rgb(79 70 229 / 0.18), transparent 60%),
+        radial-gradient(900px 520px at 100% 0%, rgb(34 211 238 / 0.07), transparent 60%);
+
+    /* Text */
+    --hf-text: #e6e9f5;
+    --hf-text-2: #9aa3bf;
+    --hf-text-3: #7d86a6;
+
+    /* Accent */
+    --hf-accent: #2f6fe8;
+    --hf-accent-hover: #60a5fa;
+    --hf-accent-dark: #2563eb;
+    --hf-accent-ink: #ffffff;
+    --hf-accent-2: #22d3ee;
+    --hf-accent-soft: rgb(59 130 246 / 0.16);
+    --hf-btn-hover: #2563eb;
+    --hf-signal: #f43f5e;
+    --hf-star: #fbbf24;
+    --hf-progress: linear-gradient(90deg, #4f46e5 0%, #3b82f6 55%, #22d3ee 100%);
+    --hf-progress-height: 4px;
+
+    /* Shape */
+    --hf-radius-card: 0.75rem;
+    --hf-radius: 0.9rem;
+    --hf-radius-sm: 0.5rem;
+    --hf-radius-btn: 0.6rem;
+    --hf-radius-pill: 999px;
+    --hf-radius-tag: 0.4rem;
+    --hf-radius-person: 50%;
+
+    /* Type */
+    --hf-font-ui: "Inter", "Noto Sans", system-ui, sans-serif;
+    --hf-font-display: "Inter", "Noto Sans", system-ui, sans-serif;
+    --hf-font-mono: ui-monospace, "SFMono-Regular", Menlo, monospace;
+    --hf-title-weight: 650;
+    --hf-title-tracking: -0.015em;
+    --hf-title-size-mobile: 1.3rem;
+    --hf-detail-title-size: clamp(2.2rem, 3.4vw, 3.4rem);
+    --hf-detail-title-size-mobile: 1.9rem;
+    --hf-detail-title-weight: 750;
+    --hf-detail-section-size: 1.35rem;
+    --hf-login-title-style: normal;
+    --hf-login-title-size: 1.7rem;
+    --hf-meta-font: var(--hf-font-ui);
+    --hf-meta-tracking: 0;
+
+    /* App bar & navigation */
+    --hf-appbar-bg: rgb(12 16 32 / 0.72);
+    --hf-appbar-line: rgb(148 163 255 / 0.12);
+    --hf-appbar-blur: blur(18px) saturate(140%);
+    --hf-panel-blur: blur(16px);
+    --hf-nav-font: var(--hf-font-ui);
+    --hf-nav-size: 0.9375rem;
+    --hf-nav-weight: 550;
+    --hf-nav-tracking: 0;
+    --hf-nav-case: none;
+    --hf-nav-padding: 0.35em 0.85em;
+    --hf-nav-radius: 999px;
+    --hf-nav-icons: inherit;
+    --hf-nav-hover-bg: rgb(148 163 255 / 0.1);
+    --hf-nav-active-fg: #bfdbfe;
+    --hf-nav-active-bg: rgb(59 130 246 / 0.16);
+    --hf-nav-active-shadow: inset 0 0 0 1px rgb(96 165 250 / 0.35);
+
+    /* Cards */
+    --hf-card-hover-shadow: 0 0 0 2px rgb(96 165 250 / 0.55), 0 10px 26px rgb(0 0 0 / 0.45);
+    --hf-card-hover-filter: none;
+    --hf-card-bg-1: #1e1b4b;
+    --hf-card-bg-2: #1e3a8a;
+    --hf-card-bg-3: #172554;
+    --hf-card-bg-4: #164e63;
+    --hf-card-bg-5: #312e81;
+    --hf-badge-bg: #3b82f6;
+    --hf-badge-fg: #ffffff;
+
+    /* Detail page */
+    --hf-backdrop-veil: linear-gradient(180deg, rgb(10 14 26 / 0.2) 0%, rgb(10 14 26 / 0.65) 60%, rgb(10 14 26 / 0.95) 100%);
+    --hf-grain: none;
+    --hf-grain-opacity: 0;
+    --hf-ribbon-bg: transparent;
+    --hf-chip-bg: rgb(148 163 255 / 0.12);
+    --hf-chip-line: transparent;
+    --hf-detail-btn-bg: rgb(148 163 255 / 0.1);
+    --hf-detail-btn-radius: 0.75rem;
+    --hf-play-bg: linear-gradient(135deg, #4f46e5 0%, #2f6fe8 55%, #0e7490 100%);
+    --hf-play-bg-hover: linear-gradient(135deg, #6366f1 0%, #3b82f6 55%, #0891b2 100%);
+    --hf-play-shadow: 0 8px 22px rgb(59 130 246 / 0.4);
+    --hf-hero-veil: linear-gradient(90deg, rgb(10 14 26 / 0.9) 0%, rgb(10 14 26 / 0.35) 60%, transparent 100%);
+
+    /* Player */
+    --hf-slider-height: 4px;
+    --hf-slider-thumb: #ffffff;
+    --hf-chapter-markers: none;
+    --hf-skip-bg: rgb(14 19 38 / 0.85);
+    --hf-skip-fg: var(--hf-text);
+    --hf-skip-line: rgb(148 163 255 / 0.24);
+
+    /* Plugins */
+    --hf-tag-bg: rgb(12 16 32 / 0.78);
+    --hf-tag-fg: var(--hf-text);
+    --hf-tag-line: rgb(148 163 255 / 0.24);
+    --hf-pause-blur: 16px;
+
+    /* Effects & logo */
+    --hf-shadow: 0 12px 32px rgb(0 0 0 / 0.45);
+    --hf-logo-mask: url("@logo:holyfin-mark-compact.svg");
+    --hf-logo-fill: linear-gradient(45deg, #4f46e5 0%, #3b82f6 50%, #22d3ee 100%);
+    --hf-logo-wordmark: url("@logo:halo-wordmark.svg");
+    --hf-wordmark-ratio: @ratio:halo-wordmark.svg;
+}
+
+/* ------------------------------------------------------ SIGNATURE RULES */
+%VSCOPE .sectionTitle-cards,
+%VSCOPE .homeSectionsContainer .sectionTitle {
+    font-size: 1.45rem;
+}
+
+%VSCOPE .emby-tab-button-active {
+    color: #bfdbfe;
+}
+
+%VSCOPE .mainDetailButtons .btnPlay {
+    border-radius: 0.75rem !important;
+}

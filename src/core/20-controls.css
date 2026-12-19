@@ -1,0 +1,186 @@
+/* =====================================================================
+   CONTROLS: buttons, fields, toggles, tabs, spinner
+   Jellyfin 12 mixes MUI components with the older emby-* ones,
+   so both families get the same look.
+   ===================================================================== */
+.MuiButton-root {
+    border-radius: var(--hf-radius-btn);
+    font-weight: 600;
+    text-transform: none;
+    letter-spacing: 0;
+}
+
+.MuiButton-containedPrimary,
+.button-submit {
+    background: var(--hf-accent) !important;
+    color: var(--hf-accent-ink) !important;
+    box-shadow: none !important;
+}
+
+@media (hover: hover) {
+    .MuiButton-containedPrimary:hover,
+    .button-submit:hover {
+        background: var(--hf-btn-hover) !important;
+    }
+}
+
+.raised,
+.fab,
+a[data-role="button"] {
+    background: var(--hf-raised);
+    color: var(--hf-text);
+    border-radius: var(--hf-radius-btn);
+    box-shadow: none;
+}
+
+@media (hover: hover) {
+    .raised:hover,
+    .fab:hover {
+        background: var(--hf-hover-strong);
+    }
+}
+
+.button-flat:hover,
+.paper-icon-button-light:hover {
+    color: var(--hf-text);
+}
+
+.button-accent-flat,
+.button-link {
+    color: var(--hf-accent-hover) !important;
+}
+
+/* Fields */
+.MuiFilledInput-root,
+.emby-input,
+.emby-textarea,
+.emby-select-withcolor {
+    background-color: var(--hf-field) !important;
+    border: 1px solid var(--hf-line) !important;
+    border-radius: var(--hf-radius-sm) !important;
+    color: var(--hf-text) !important;
+}
+
+.MuiFilledInput-root::before,
+.MuiFilledInput-root::after {
+    display: none;
+}
+
+.emby-input:focus,
+.emby-textarea:focus,
+.emby-select-withcolor:focus,
+.MuiFilledInput-root.Mui-focused {
+    border-color: var(--hf-accent) !important;
+    box-shadow: 0 0 0 3px var(--hf-accent-soft);
+}
+
+.emby-select-withcolor > option {
+    background: var(--hf-surface);
+    color: var(--hf-text);
+}
+
+.inputLabel,
+.selectLabel,
+.textareaLabel,
+.MuiFormLabel-root {
+    color: var(--hf-text-2) !important;
+}
+
+.inputLabelFocused,
+.selectLabelFocused,
+.textareaLabelFocused,
+.MuiFormLabel-root.Mui-focused {
+    color: var(--hf-accent-hover) !important;
+}
+
+/* Checkboxes, switches, radios */
+.emby-checkbox:checked + span + .checkboxOutline {
+    background-color: var(--hf-accent);
+    border-color: var(--hf-accent);
+}
+
+.emby-checkbox:checked + span + .checkboxOutline > .checkboxIcon-checked {
+    color: var(--hf-accent-ink) !important;
+}
+
+.mdl-switch__input:checked + .mdl-switch__label + .mdl-switch__trackContainer > .mdl-switch__thumb {
+    background: var(--hf-accent);
+}
+
+.mdl-switch__input:checked + .mdl-switch__label + .mdl-switch__trackContainer > .mdl-switch__track {
+    background: var(--hf-accent-soft);
+}
+
+.mdl-radio__inner-circle,
+.mdl-radio.show-focus .mdl-radio__button:focus + .mdl-radio__circles .mdl-radio__outer-circle,
+.mdl-radio.show-focus .mdl-radio__button:focus + .mdl-radio__circles .mdl-radio__inner-circle {
+    color: var(--hf-accent);
+}
+
+.MuiSwitch-switchBase.Mui-checked {
+    color: var(--hf-accent) !important;
+}
+
+.MuiSwitch-switchBase.Mui-checked + .MuiSwitch-track {
+    background-color: var(--hf-accent) !important;
+}
+
+/* Spinner */
+.mdl-spinner__layer-1,
+.mdl-spinner__layer-2,
+.mdl-spinner__layer-3,
+.mdl-spinner__layer-4 {
+    border-color: var(--hf-accent);
+}
+
+/* Tabs (Movies / Suggestions / Genres …) */
+.emby-tab-button {
+    color: var(--hf-text-2);
+    transition: color 0.15s ease;
+}
+
+.emby-tab-button:hover {
+    color: var(--hf-text);
+}
+
+.emby-tab-button-active,
+.emby-tab-button-active.show-focus:focus {
+    color: var(--hf-text);
+}
+
+.emby-tabs-slider .emby-tab-button-active,
+.MuiTabs-indicator {
+    box-shadow: inset 0 -2px 0 var(--hf-accent);
+}
+
+.MuiTabs-indicator {
+    background: var(--hf-accent);
+}
+
+.MuiTab-root.Mui-selected {
+    color: var(--hf-text) !important;
+}
+
+/* Alphabet picker */
+.alphaPickerButton {
+    color: var(--hf-text-3);
+}
+
+.alphaPickerButton-selected {
+    color: var(--hf-accent-hover);
+    background: transparent;
+}
+
+/* Chips */
+.MuiChip-root {
+    border-radius: var(--hf-radius-sm);
+}
+
+/* Tooltips */
+.MuiTooltip-tooltip {
+    background: var(--hf-raised) !important;
+    color: var(--hf-text) !important;
+    border: 1px solid var(--hf-line);
+    border-radius: var(--hf-radius-sm) !important;
+    font-family: var(--hf-font-ui) !important;
+}

@@ -1,0 +1,217 @@
+/* @variant patina
+   @title   Patina
+   @mood    Graphite and verdigris. A film archive: flat, precise, numbered.
+            No blur at all, so it is the fastest variant (good for TVs).
+   @fonts   ibm-plex-sans ibm-plex-mono
+*/
+
+/* ---------------------------------------------------------------- TOKENS */
+%TOKENSCOPE {
+    /* Surfaces */
+    --hf-ink: #0c0e0e;
+    --hf-surface: #151918;
+    --hf-raised: #1d2221;
+    --hf-field: #121514;
+    --hf-overlay: #151918;
+    --hf-drawer-bg: #0f1211;
+    --hf-hover: rgb(230 236 234 / 0.05);
+    --hf-hover-strong: rgb(230 236 234 / 0.1);
+    --hf-line: rgb(230 236 234 / 0.09);
+    --hf-line-strong: rgb(230 236 234 / 0.2);
+    --hf-bg-image: none;
+
+    /* Text */
+    --hf-text: #e6ecea;
+    --hf-text-2: #9aa5a2;
+    --hf-text-3: #7d8885;
+
+    /* Accent: verdigris */
+    --hf-accent: #6fbfae;
+    --hf-accent-hover: #8fd3c4;
+    --hf-accent-dark: #4f9e8e;
+    --hf-accent-ink: #0c0e0e;
+    --hf-accent-2: #c9a86a;
+    --hf-accent-soft: rgb(111 191 174 / 0.13);
+    --hf-btn-hover: #8fd3c4;
+    --hf-signal: #d97757;
+    --hf-star: #c9a86a;
+    --hf-progress: #6fbfae;
+    --hf-progress-height: 3px;
+
+    /* Shape */
+    --hf-radius-card: 2px;
+    --hf-radius: 4px;
+    --hf-radius-sm: 2px;
+    --hf-radius-btn: 2px;
+    --hf-radius-pill: 2px;
+    --hf-radius-tag: 2px;
+    --hf-radius-person: 2px;
+
+    /* Type */
+    --hf-font-ui: "IBM Plex Sans", "Noto Sans", system-ui, sans-serif;
+    --hf-font-display: "IBM Plex Sans", "Noto Sans", system-ui, sans-serif;
+    --hf-font-mono: "IBM Plex Mono", ui-monospace, monospace;
+    --hf-title-weight: 500;
+    --hf-title-tracking: -0.005em;
+    --hf-title-size-mobile: 1.2rem;
+    --hf-detail-title-size: clamp(2.2rem, 3.6vw, 3.4rem);
+    --hf-detail-title-size-mobile: 1.9rem;
+    --hf-detail-title-weight: 500;
+    --hf-detail-section-size: 1.2rem;
+    --hf-login-title-style: normal;
+    --hf-login-title-size: 1.4rem;
+    --hf-meta-font: var(--hf-font-mono);
+    --hf-meta-tracking: 0.02em;
+
+    /* App bar & navigation */
+    --hf-appbar-bg: #0c0e0e;
+    --hf-appbar-line: rgb(230 236 234 / 0.09);
+    --hf-appbar-blur: none;
+    --hf-panel-blur: none;
+    --hf-nav-font: var(--hf-font-mono);
+    --hf-nav-size: 0.78rem;
+    --hf-nav-weight: 500;
+    --hf-nav-tracking: 0.06em;
+    --hf-nav-case: uppercase;
+    --hf-nav-padding: 0.45em 0.8em;
+    --hf-nav-radius: 2px;
+    --hf-nav-icons: none;
+    --hf-nav-hover-bg: rgb(230 236 234 / 0.05);
+    --hf-nav-active-fg: #0c0e0e;
+    --hf-nav-active-bg: #6fbfae;
+    --hf-nav-active-shadow: none;
+
+    /* Cards */
+    --hf-card-hover-shadow: 0 0 0 2px #6fbfae;
+    --hf-card-hover-filter: none;
+    --hf-card-bg-1: #18201e;
+    --hf-card-bg-2: #1c1f1e;
+    --hf-card-bg-3: #151c1b;
+    --hf-card-bg-4: #1f1d19;
+    --hf-card-bg-5: #171b1d;
+    --hf-badge-bg: #6fbfae;
+    --hf-badge-fg: #0c0e0e;
+
+    /* Detail page */
+    --hf-backdrop-veil: linear-gradient(180deg, rgb(12 14 14 / 0.35) 0%, rgb(12 14 14 / 0.8) 55%, #0c0e0e 100%);
+    --hf-grain: none;
+    --hf-grain-opacity: 0;
+    --hf-ribbon-bg: transparent;
+    --hf-chip-bg: transparent;
+    --hf-chip-line: var(--hf-line-strong);
+    --hf-detail-btn-bg: transparent;
+    --hf-detail-btn-radius: 2px;
+    --hf-play-bg: var(--hf-accent);
+    --hf-play-bg-hover: var(--hf-accent-hover);
+    --hf-play-shadow: none;
+    --hf-hero-veil: linear-gradient(90deg, rgb(12 14 14 / 0.94) 0%, rgb(12 14 14 / 0.4) 60%, transparent 100%);
+
+    /* Player */
+    --hf-slider-height: 3px;
+    --hf-slider-thumb: var(--hf-accent);
+    --hf-chapter-markers: block;
+    --hf-skip-bg: #151918;
+    --hf-skip-fg: var(--hf-text);
+    --hf-skip-line: var(--hf-accent);
+
+    /* Plugins */
+    --hf-tag-bg: rgb(12 14 14 / 0.88);
+    --hf-tag-fg: var(--hf-text);
+    --hf-tag-line: var(--hf-line-strong);
+    --hf-pause-blur: 0px;
+
+    /* Effects & logo */
+    --hf-shadow: 0 10px 30px rgb(0 0 0 / 0.5);
+    --hf-logo-mask: url("@logo:holyfin-mark-compact.svg");
+    --hf-logo-fill: #6fbfae;
+    --hf-logo-wordmark: url("@logo:patina-wordmark.svg");
+    --hf-wordmark-ratio: @ratio:patina-wordmark.svg;
+}
+
+/* ------------------------------------------------------ SIGNATURE RULES */
+
+/* Numbered sections: "01 / Continue watching" */
+%VSCOPE .homeSectionsContainer {
+    counter-reset: hf-section;
+}
+
+%VSCOPE .homeSectionsContainer .verticalSection {
+    counter-increment: hf-section;
+}
+
+%VSCOPE .sectionTitle-cards,
+%VSCOPE .homeSectionsContainer .sectionTitle {
+    font-size: 1.05rem;
+    font-weight: 500;
+    letter-spacing: 0.01em;
+}
+
+%VSCOPE .homeSectionsContainer .sectionTitle-cards::before,
+%VSCOPE .homeSectionsContainer .sectionTitle::before {
+    content: counter(hf-section, decimal-leading-zero) " /";
+    margin-right: 0.6em;
+    font-family: var(--hf-font-mono);
+    font-weight: 500;
+    color: var(--hf-accent);
+}
+
+%VSCOPE .homeSectionsContainer .sectionTitleContainer {
+    border-top: 1px solid var(--hf-line);
+    padding-top: 0.7em;
+    margin-right: 3.3%;
+}
+
+/* Card text in mono */
+%VSCOPE .cardText-secondary {
+    font-family: var(--hf-font-mono);
+    font-size: 0.76em;
+}
+
+/* Detail page: details as an archive card */
+%VSCOPE .itemDetailsGroup {
+    display: grid;
+    grid-template-columns: max-content 1fr;
+    column-gap: 2em;
+    row-gap: 0.5em;
+    margin-top: 1.5em;
+    padding: 1em 1.2em;
+    border: 1px solid var(--hf-line);
+    background: var(--hf-surface);
+}
+
+%VSCOPE .itemDetailsGroup .detailsGroupItem {
+    display: contents;
+}
+
+%VSCOPE .itemDetailsGroup .label {
+    font-family: var(--hf-font-mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--hf-text-3);
+    padding-top: 0.2em;
+}
+
+%VSCOPE .itemDetailsGroup .content {
+    color: var(--hf-text);
+}
+
+%VSCOPE .itemDetailsGroup .content a {
+    border-bottom: none;
+}
+
+%VSCOPE .mainDetailButtons .detailButton {
+    border-color: var(--hf-line-strong);
+}
+
+%VSCOPE .nameContainer .itemName.parentNameLast {
+    letter-spacing: -0.02em;
+}
+
+/* Thin mono labels for tabs */
+%VSCOPE .emby-tab-button {
+    font-family: var(--hf-font-mono);
+    font-size: 0.8rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}

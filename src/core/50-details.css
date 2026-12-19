@@ -1,0 +1,175 @@
+/* =====================================================================
+   ITEM DETAIL PAGE
+   ===================================================================== */
+
+/* Backdrop: vignette + optional grain, always behind the content */
+.backdropContainer::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 2;
+    pointer-events: none;
+    background: var(--hf-backdrop-veil);
+}
+
+.backdropContainer::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 3;
+    pointer-events: none;
+    background-image: var(--hf-grain);
+    background-size: 160px 160px;
+    opacity: var(--hf-grain-opacity);
+}
+
+/* Never darken the video: some clients (Jellyfin Media Player, Android)
+   draw the video behind a transparent page */
+html.transparentDocument .backdropContainer::after,
+html.transparentDocument .backdropContainer::before {
+    display: none;
+}
+
+.itemBackdrop {
+    position: relative;
+}
+
+.layout-mobile .itemBackdrop::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    background: linear-gradient(180deg, transparent 40%, var(--hf-ink) 100%);
+}
+
+.itemBackdropProgressBar {
+    z-index: 1;
+}
+
+.detailRibbon {
+    background: var(--hf-ribbon-bg) !important;
+    -webkit-backdrop-filter: var(--hf-panel-blur);
+    backdrop-filter: var(--hf-panel-blur);
+}
+
+/* Title */
+.nameContainer .itemName.parentNameLast {
+    font-family: var(--hf-font-display);
+    font-weight: var(--hf-detail-title-weight);
+    font-size: var(--hf-detail-title-size);
+    letter-spacing: var(--hf-title-tracking);
+    line-height: 1.05;
+    color: var(--hf-text);
+}
+
+.nameContainer .itemName.subtitle,
+.nameContainer .itemName.originalTitle {
+    color: var(--hf-text-2);
+    font-family: var(--hf-font-ui);
+}
+
+/* Metadata line (year, runtime, rating …) */
+.itemMiscInfo {
+    font-family: var(--hf-meta-font);
+    font-variant-numeric: tabular-nums;
+    letter-spacing: var(--hf-meta-tracking);
+}
+
+.mediaInfoText {
+    background: var(--hf-chip-bg);
+    color: var(--hf-text);
+    border: 1px solid var(--hf-chip-line);
+    border-radius: var(--hf-radius-sm);
+}
+
+.mediaInfoOfficialRating {
+    background: transparent;
+    color: var(--hf-text);
+    border: 1px solid var(--hf-line-strong);
+    border-radius: var(--hf-radius-sm);
+    padding: 0.05em 0.45em;
+}
+
+.starRatingContainer .material-icons,
+.mediaInfoCriticRatingFresh {
+    color: var(--hf-star);
+}
+
+/* Poster */
+.detailImageContainer .card .cardScalable,
+.itemDetailImage {
+    border-radius: var(--hf-radius-card) !important;
+    box-shadow: var(--hf-shadow);
+}
+
+/* Action buttons */
+.mainDetailButtons .detailButton {
+    background: var(--hf-detail-btn-bg);
+    border: 1px solid var(--hf-line);
+    border-radius: var(--hf-detail-btn-radius) !important;
+    margin: 0 0.25em !important;
+    color: var(--hf-text);
+    transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+@media (hover: hover) {
+    .mainDetailButtons .detailButton:hover {
+        background: var(--hf-hover-strong);
+        border-color: var(--hf-line-strong);
+    }
+}
+
+/* Main play / resume button */
+.mainDetailButtons .btnPlay {
+    background: var(--hf-play-bg) !important;
+    color: var(--hf-accent-ink) !important;
+    border-color: transparent !important;
+    box-shadow: var(--hf-play-shadow);
+}
+
+@media (hover: hover) {
+    .mainDetailButtons .btnPlay:hover {
+        background: var(--hf-play-bg-hover) !important;
+    }
+}
+
+.mainDetailButtons .btnUserRating.ratingbutton-withrating,
+.mainDetailButtons .btnUserRating .ratingbutton-icon-withrating {
+    color: var(--hf-signal) !important;
+}
+
+/* Overview, details group (genres, director …) */
+.itemOverview {
+    line-height: 1.6;
+    max-width: 72ch;
+}
+
+.itemDetailsGroup .label {
+    color: var(--hf-text-3);
+}
+
+.itemDetailsGroup .content a,
+.itemExternalLinks a {
+    color: var(--hf-text);
+    text-decoration: none;
+    border-bottom: 1px solid var(--hf-line-strong);
+}
+
+@media (hover: hover) {
+    .itemDetailsGroup .content a:hover,
+    .itemExternalLinks a:hover {
+        border-bottom-color: var(--hf-accent);
+    }
+}
+
+/* Seasons / episodes / cast */
+.detailSection .sectionTitle,
+.verticalSection-extrabottompadding .sectionTitle {
+    font-size: var(--hf-detail-section-size);
+}
+
+.personCard .cardScalable,
+.personCard .cardImageContainer {
+    border-radius: var(--hf-radius-person);
+}
